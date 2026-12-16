@@ -1,0 +1,27 @@
+﻿@model IEnumerable<NBASystem.Controllers.Team>
+@{
+    Layout = "~/Views/Shared/_FrontLayout.cshtml";
+    ViewBag.Title = "球队列表";
+}
+<h1>球队列表</h1>
+@* 卡片网格：每队显示队标 + 队名，点队标进详情 *@
+<div class="grid">
+    @foreach (var team in Model)
+    {
+        <div class="tile team-tile">
+            @* 队标：空路径时显示队名首字母占位 *@
+            @if (string.IsNullOrEmpty(team.Logo))
+            {
+                <div class="avatar default">@team.TeamName.Substring(0, 1)</div>
+            }
+            else
+            {
+                @* Url.Content 把 ~/ 虚拟路径转成浏览器可访问的路径 *@
+                <img class="avatar" src="@Url.Content(team.Logo)" alt="@team.TeamName" />
+            }
+            @* 点击队名/队标进入详情页 *@
+            <a href="@Url.Action("Details", "Team", new { id = team.Id })">@team.TeamName</a>
+            <span>@team.City</span>
+        </div>
+    }
+</div>

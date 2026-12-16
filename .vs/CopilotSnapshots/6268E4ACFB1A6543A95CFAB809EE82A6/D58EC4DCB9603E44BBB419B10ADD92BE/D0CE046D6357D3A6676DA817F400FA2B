@@ -1,0 +1,33 @@
+﻿@model NBA_System.App_Code.Player
+@{
+    Layout = "~/Views/Shared/_FrontLayout.cshtml";
+    ViewBag.Title = Model.Name;
+}
+
+<div class="profile-card">
+    @if (string.IsNullOrEmpty(Model.Avatar))
+    {
+        <div class="avatar default">@Model.Name.Substring(0, 1)</div>
+    }
+    else
+    {
+        <img class="avatar" src="@Url.Content(Model.Avatar)" alt="@Model.Name" />
+    }
+
+    <dl>
+        <dt>姓名</dt>
+        <dd>@Model.Name</dd>
+        <dt>球衣号码</dt>
+        <dd>@Model.JerseyNumber</dd>
+        <dt>身高</dt>
+        <dd>@Model.Height</dd>
+        <dt>体重</dt>
+        <dd>@Model.Weight</dd>
+        <dt>年龄</dt>
+        <dd>@Model.Age</dd>
+        <dt>所属球队</dt>
+        <dd>@Model.TeamName</dd>
+    </dl>
+</div>
+
+<p><a href="@Url.Action("List", "Player")">返回球员列表</a></p>

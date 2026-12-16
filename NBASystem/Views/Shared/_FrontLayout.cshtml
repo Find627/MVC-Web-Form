@@ -1,0 +1,25 @@
+﻿@* 前台布局：用户中心外壳 *@
+<!DOCTYPE html>
+<html>
+<head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>@ViewBag.Title - NBASystem 用户中心</title>
+    @* 引入样式：~ 表示网站根目录 *@
+    <link href="~/Css/app.css" rel="stylesheet" />
+</head>
+<body class="front">
+    @* 顶部导航栏 *@
+    <header class="topbar">
+        <span class="logo">NBASystem 用户中心</span>
+        <nav>
+            @* Html.ActionLink：MVC 链接助手，生成指向 Home/Index 的链接 *@
+            @Html.ActionLink("首页", "Index", "Home")
+            @* 退出登录：指向 Home/Logout，清 Session 后回登录页 *@
+            @Html.ActionLink("退出登录", "Logout", "Home")
+        </nav>
+    </header>
+    @* RenderBody：子视图内容注入点（布局核心） *@
+    <main class="wrap">@RenderBody()</main>
+</body>
+</html>

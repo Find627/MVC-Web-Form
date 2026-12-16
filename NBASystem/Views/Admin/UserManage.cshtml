@@ -1,0 +1,107 @@
+﻿@* 用户管理：列表 + 弹出式新增/修改窗口（不再把数据放回顶部表单） *@
+@{
+    Layout = "~/Views/Shared/_AdminLayout.cshtml";
+    ViewBag.Title = "用户管理";
+}
+<div class="page-head">
+    <h1>用户管理</h1>
+    @* 打开同一个弹窗，mode=add 表示新增 *@
+    <button type="button" class="btn-primary" data-modal-open="#userModal" data-mode="add">＋ 添加用户</button>
+</div>
+
+@if (TempData["Error"] != null)
+{
+    <p class="error">@TempData["Error"]</p>
+}
+@if (TempData["Message"] != null)
+{
+    <p class="ok">@TempData["Message"]</p>
+}
+
+@* 列表区域：保存/删除成功后由 admin.js 局部刷新这一段，不整页刷新 *@
+<div id="listArea">
+    <table class="table">
+        <thead>
+            <tr><th>头像</th><th>用户名</th><th>昵称</th><th>邮箱</th><th>操作</th></tr>
+        </thead>
+        <tbody>
+            @foreach (var u in (List<NBA_System.App_Code.User>)ViewBag.List)
+            {
+                <tr>
+                    <td>
+                        @if (!string.IsNullOrEmpty(u.Avatar))
+                        {
+                            <img class="thumb" src="@Url.Content(u.Avatar)" alt="@u.UserName 的头像" />
+                        }
+                        else
+                        {
+                            <span class="thumb thumb-empty">@(string.IsNullOrEmpty(u.UserName) ? "?" : u.UserName.Substring(0, 1))</span>
+                        }
+                    </td>
+                    <td>@u.UserName</td>
+                    <td>@u.NickName</td>
+                    <td>@u.Email</td>
+                    <td class="ops">
+                        @* data-json 携带该行完整数据，点击后由 admin.js 填入弹窗 *@
+                        <button type="button" class="link-btn" data-edit data-modal-open="#userModal"
+                                data-json="@Json.Encode(new { Id = u.Id, UserName = u.UserName, NickName = u.NickName, Password = u.Password, Email = u.Email, Avatar = u.Avatar })">修改</button>
+                        <button type="button" class="link-btn danger" data-delete
+                                data-url="@Url.Action("UserDelete", "Admin", new { id = u.Id })"
+                                data-kind="用户" data-name="@u.UserName" data-refresh="#listArea">删除</button>
+                    </td>
+                </tr>
+            }
+        </tbody>
+    </table>
+</div>
+
+@* ---- 新增/修改弹窗 ---- *@
+<div class="modal" id="userModal" data-add-title="添加用户" data-edit-title="修改用户" aria-hidden="true">
+    <div class="modal-backdrop" data-close-modal></div>
+    <div class="modal-dialog" role="dialog" aria-modal="true" aria-labelledby="userModalTitle">
+        <div class="modal-head">
+            <h2 id="userModalTitle" data-modal-title>添加用户</h2>
+            <button type="button" class="modal-close" data-close-modal aria-label="关闭">×</button>
+        </div>
+        <form class="modal-form" action="@Url.Action("UserSave", "Admin")" method="post"
+              enctype="multipart/form-data" data-ajax-form data-refresh="#listArea" data-image-field="Avatar">
+            <input type="hidden" name="Id" value="0" />
+            <div class="form-row">
+                <label>用户名</label>
+                <input type="text" name="UserName" maxlength="50" placeholder="登录账号（必填）" required autocomplete="off" />
+            </div>
+            <div class="form-row">
+                <label>昵称</label>
+                <input type="text" name="NickName" maxlength="50" placeholder="显示昵称" />
+            </div>
+            <div class="form-row">
+                <label>密码</label>
+                <input type="text" name="Password" maxlength="100" placeholder="登录密码" />
+            </div>
+            <div class="form-row">
+                <label>邮箱</label>
+                <input type="email" name="Email" maxlength="100" placeholder="name@example.com" />
+            </div>
+            <div class="form-row form-row-top">
+                <label>头像</label>
+                <div class="upload-field">
+                    <div class="upload-preview-wrap">
+                        <img class="upload-preview" data-preview alt="" />
+                        <span class="upload-empty" data-preview-empty>暂无头像</span>
+                    </div>
+                    <div class="upload-controls">
+                        <input type="file" name="AvatarFile" accept="image/png,image/jpeg,image/gif,image/webp" data-file-input />
+                        <small class="hint">支持 jpg / jpeg / png / gif / webp，不超过 4MB；不选择则保留原头像。</small>
+                    </div>
+                </div>
+            </div>
+            @* 记录原头像路径：没有选择新文件时原样提交，不会被清空 *@
+            <input type="hidden" name="Avatar" />
+            <p class="form-msg error" data-form-msg></p>
+            <div class="modal-actions">
+                <button type="button" class="btn-ghost" data-close-modal>取消</button>
+                <button type="submit" class="btn-primary">保存</button>
+            </div>
+        </form>
+    </div>
+</div>

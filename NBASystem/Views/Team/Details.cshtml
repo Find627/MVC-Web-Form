@@ -1,0 +1,36 @@
+﻿@model NBA_System.App_Code.Team
+@{
+    Layout = "~/Views/Shared/_FrontLayout.cshtml";
+    ViewBag.Title = Model.TeamName;
+}
+<a class="btn" href="@Url.Action("List", "Team")">← 返回</a>
+
+<div class="profile-card">
+    @if (string.IsNullOrEmpty(Model.Logo))
+    {
+        <div class="avatar default">@Model.TeamName.Substring(0, 1)</div>
+    }
+    else
+    {
+        <img class="avatar" src="@Url.Content(Model.Logo)" alt="队标" />
+    }
+    <dl>
+        <dt>队名</dt>
+        <dd>@Model.TeamName</dd>
+        <dt>城市</dt>
+        <dd>@Model.City</dd>
+        <dt>详细介绍</dt>
+        <dd>@Model.Description</dd>
+    </dl>
+</div>
+@* 该队球员阵容：数据由 TeamController 放进 ViewBag.Players *@
+<h2>球队阵容</h2>
+<div class="grid">
+    @foreach (NBA_System.App_Code.Player p in ViewBag.Players)
+    {
+        <div class="tile">
+            <span>@p.JerseyNumber 号</span>
+            <a href="@Url.Action("Details", "Player", new { id = p.Id })">@p.Name</a>
+        </div>
+    }
+</div>

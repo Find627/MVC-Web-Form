@@ -1,0 +1,24 @@
+﻿<%@ Page Language="C#" AutoEventWireup="true" CodeBehind="Login.aspx.cs"
+         Inherits="NBASystem.Login" MasterPageFile="~/Site.Master" %>
+<!DOCTYPE html>
+<%-- 向母版页的 head 占位符注入内容（本页无额外 head 内容，留空） --%>
+<asp:Content ID="headContent" ContentPlaceHolderID="head" runat="server"></asp:Content>
+
+<asp:Content ID="mainContent" ContentPlaceHolderID="MainContent" runat="server">    
+    <div class="card">
+
+        <h2>融合管理平台登录界面</h2>
+        <div class ="role">
+            <asp:RadioButton ID="rdoUser" runat="server" GroupName="Role" Text="普通用户" Checked="true" />
+            <asp:RadioButton ID="rdoAdmin" runat="server" GroupName="Role" Text="管理员" />
+        </div>
+
+        <div class ="field">
+            <label for="txtPassword">密码:</label>
+            <asp:TextBox ID="txtPassword" runat="server" TextMode="Password"></asp:TextBox>
+        </div>
+        <asp:Label ID="lblMessage" runat="server" CssClass="error" Visible="false"></asp:Label>
+
+        <asp:Button ID="btnLogin" runat="server" Text="登录" OnClick="btnLogin_Click" CssClass="btn" />
+    </div>
+</asp:Content>

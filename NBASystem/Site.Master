@@ -1,0 +1,36 @@
+﻿
+<%@ Master Language="C#" AutoEventWireup="true" CodeBehind="Site.Master.cs" Inherits="NBASystem.Site" %>
+<!DOCTYPE html>
+<html xmlns="http://www.w3.org/1999/xhtml">
+<head runat="server">
+    <meta charset="utf-8" />
+    <%-- 浏览器标签页标题 --%>
+    <title>融合登录平台</title>
+    <%-- 引入全局样式表；普通 <link> 不会解析 ~ 前缀，必须用 ResolveUrl 转成根相对路径，
+         否则浏览器请求 ~/Css/style.css 会 404，登录/注册页样式全部失效；
+         ?v= 版本号用于强制浏览器弃用旧缓存：以后每次改 style.css 记得同步改这个数字 --%>
+    <link href="<%: ResolveUrl("~/Css/style.css") %>?v=20161215b" rel="stylesheet" />
+    <%-- 内容占位符 head：子页面可在此注入自己的 head 内容（如额外样式） --%>
+    <asp:ContentPlaceHolder ID="head" runat="server"></asp:ContentPlaceHolder>
+</head>
+<body>
+    <%-- runat="server" 的服务端表单：Web Form 必须放在其中才能使用服务器控件与回发机制 --%>
+    <form id="form1" runat="server">
+        <%-- 页头：平台标题 + 导航链接 --%>
+        <div class="header">
+            <h1>融合登录平台</h1>
+            <nav>
+                <%-- 链接：跳转到登录页 --%>
+                <a href="Login.aspx">登录</a> |
+                <%-- 链接：跳转到注册页 --%>
+                <a href="Register.aspx">注册</a>
+            </nav>
+        </div>
+        <%-- 主体容器：子页面的具体内容通过 MainContent 占位符嵌入此处 --%>
+        <div class="container">
+            <%-- 主内容占位符：对应各内容页中的 ContentPlaceHolderID="MainContent" --%>
+            <asp:ContentPlaceHolder ID="MainContent" runat="server"></asp:ContentPlaceHolder>
+        </div>
+    </form>
+</body>
+</html>

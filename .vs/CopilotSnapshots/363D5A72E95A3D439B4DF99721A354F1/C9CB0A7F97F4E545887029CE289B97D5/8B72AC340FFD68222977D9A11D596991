@@ -1,0 +1,46 @@
+﻿@* 后台布局：控制台外壳，左侧导航 + 右侧内容 *@
+<!DOCTYPE html>
+<html data-nba-base-url="@Url.Content("~/")">
+<head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>@ViewBag.Title - NBASystem 管理后台</title>
+    <link href="~/Css/app.css" rel="stylesheet" />
+</head>
+<body class="admin">
+    <aside class="sidebar">
+        <div class="brand">NBASystem</div>
+        @* 侧边导航：按当前 Action 高亮；全部指向 AdminController，受 [AdminOnly] 保护 *@
+        <a class="@(ViewContext.RouteData.Values["action"] as string == "Index" ? "active" : "")" href="@Url.Action("Index", "Admin")">控制台</a>
+        <a class="@(ViewContext.RouteData.Values["action"] as string == "UserManage" ? "active" : "")" href="@Url.Action("UserManage", "Admin")">用户管理</a>
+        <a class="@(ViewContext.RouteData.Values["action"] as string == "TeamManage" ? "active" : "")" href="@Url.Action("TeamManage", "Admin")">球队管理</a>
+        <a class="@(ViewContext.RouteData.Values["action"] as string == "PlayerManage" ? "active" : "")" href="@Url.Action("PlayerManage", "Admin")">球员管理</a>
+        <a href="@Url.Action("Logout", "Admin")">退出登录</a>
+    </aside>
+    <main class="content">@RenderBody()</main>
+
+    @* 全站共用的删除确认弹窗：各管理页的删除按钮通过 data-delete 触发 *@
+    <div class="modal" id="confirmModal" aria-hidden="true">
+        <div class="modal-backdrop" data-close-modal></div>
+        <div class="modal-dialog modal-sm" role="alertdialog" aria-modal="true" aria-labelledby="confirmTitle">
+            <div class="modal-head">
+                <h2 id="confirmTitle">删除确认</h2>
+                <button type="button" class="modal-close" data-close-modal aria-label="关闭">×</button>
+            </div>
+            <div class="modal-body">
+                <p class="confirm-text" data-confirm-text>确定要删除吗？</p>
+                <p class="form-msg error" data-confirm-msg></p>
+                <div class="modal-actions">
+                    <button type="button" class="btn-ghost" data-close-modal>取消</button>
+                    <button type="button" class="btn-danger" data-confirm-ok>删除</button>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    @* 操作结果提示（保存/删除成功后短暂显示） *@
+    <div class="toast" id="toast" role="status" aria-live="polite"></div>
+
+    <script src="~/Scripts/admin.js"></script>
+</body>
+</html>
