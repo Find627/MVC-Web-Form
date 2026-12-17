@@ -1,3 +1,4 @@
 <Solution>
+  <Project Path="NBASystem.TestConsole/NBASystem.TestConsole.csproj" Id="bd839800-b688-4539-af34-10d53bdf5562" />
   <Project Path="NBASystem/NBASystem.csproj" Id="c082cecf-b319-4430-9183-e4ff7dd58af9" />
 </Solution>
