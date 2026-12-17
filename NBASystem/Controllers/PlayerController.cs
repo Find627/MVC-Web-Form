@@ -3,27 +3,25 @@ using NBASystem.Business;
 using System;
 using System.Collections.Generic;
 using System.Linq;
+using System.Threading.Tasks;
 using System.Web;
 using System.Web.Mvc;
 
 namespace NBASystem.Controllers
 {
+    [RoleAuthorize("User","Admin")]
     public class PlayerController : BaseController
     {
         // 球员列表页
-        public ActionResult List()
-        {
-            var gate = CheckRole(r => r == "User" || r == "Admin");
-            if (gate != null) return gate;
-            return View(PlayerService.GetAll());
-        }
-
+        public async Task<ActionResult> List() => View(await PlayerService.GetAllAsync());
+  
         // 球员详情页，显示包括头像在内的全部信息
-        public ActionResult Details(int id)
+        public async Task<ActionResult> Details(int id)
         {
-            var gate = CheckRole(r => r == "User" || r == "Admin");
-            if (gate != null) return gate;
-            Player player = PlayerService.GetById(id);
+            var playerTask = PlayerService.GetByIdAsync(id);
+            await Task.WhenAll(playerTask);
+
+            Player player = await playerTask;
             if (player == null) return HttpNotFound();
             return View(player);
         }

@@ -4,35 +4,33 @@ using NBASystem.Models;
 using System;
 using System.Collections.Generic;
 using System.Linq;
+using System.Threading.Tasks;
 using System.Web;
 using System.Web.Mvc;
 
 namespace NBASystem.Controllers
 {
-    [AdminOnly]//整个后台控制器所有 Action 自动受保护
+    [RoleAuthorize("Admin")]//标记之后，这个类所有action都要求管理员角色
     public class AdminController : BaseController
     {
         // 后台首页：只放行管理员
-        public ActionResult Index()
+        public async Task<ActionResult> Index()
         {
-            // Lambda 作为委托实参：role 必须为 "Admin"
-            ActionResult gate = CheckRole(r => r == "Admin");
-            if (gate != null) return gate;
 
             // 组装后台仪表盘数据：管理员名 + 注册用户数
             var vm = new AdminVm
             {
                 AdminName = Session["userName"] as string,
-                UserCount = AuthService.CountUsers()
+                UserCount = await AuthService.CountUsersAsync()
             };
             return View(vm);
         }
 
         // ---------------- 球队管理 ----------------
         // 列表页：编辑改为在页面上弹出窗口，不再通过 ?id= 把数据带回顶部表单
-        public ActionResult TeamManage()
+        public async Task<ActionResult> TeamManage()
         {
-            ViewBag.List = TeamService.GetAll();
+            ViewBag.List = await TeamService.GetAllAsync();
             return View();
         }
 
@@ -84,10 +82,14 @@ namespace NBASystem.Controllers
         }
 
         // ---------------- 球员管理 ----------------
-        public ActionResult PlayerManage()
+        public async Task<ActionResult> PlayerManage()
         {
-            ViewBag.List = PlayerService.GetAll();
-            ViewBag.Teams = TeamService.GetAll();   // 供"所在球队"下拉框
+            var playerTask =  PlayerService.GetAllAsync();
+            var teamTask =  TeamService.GetAllAsync();
+            await Task.WhenAll(playerTask, teamTask);
+
+            ViewBag.List = await playerTask;
+            ViewBag.Teams = await teamTask;// 供"所在球队"下拉框
             return View();
         }
 

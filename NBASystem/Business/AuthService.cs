@@ -2,7 +2,8 @@
 using NBA_System.App_Code;
 using System;               // 引入 Convert、String 等基础类型
 using System.Data;          // 引入 SqlDbType 枚举，用于声明参数类型
-using System.Data.SqlClient;// 引入 SqlParameter、SqlException
+using System.Data.SqlClient;
+using System.Threading.Tasks;// 引入 SqlParameter、SqlException
 
 public static class AuthService
 {
@@ -104,20 +105,33 @@ public static class AuthService
         const string sql ="SELECT Id,UserName,NickName,Password,Email,Avatar FROM Users WHERE UserName=@UserName";
         var p = new SqlParameter("@UserName", SqlDbType.NVarChar, 50) { Value = userName };
         // 调用之前封装的 DbHelper.ExecuteTable 方法执行查询，获取结果集
-        DataTable dt = (DataTable)DbHelper.ExecuteTable(sql, p);
-        if (dt.Rows.Count == 0) return null;
-        DataRow row = dt.Rows[0]; //获取第一行
-        return new User
+        var list = DbHelper.Query<User>(sql, r => new User
         {
-            //安全转换为 int。
-            Id = Convert.ToInt32(row["Id"]),
-            // 使用 ToString() 将数据库字段转换为字符串。
-            UserName = row["UserName"].ToString(),
-            NickName = row["NickName"].ToString(),
-            Password = row["Password"].ToString(),
-            Email = row["Email"].ToString(),
-            Avatar = row["Avatar"].ToString()
-        };
+            Id = r.GetInt32(0),
+            UserName = r.IsDBNull(1) ? "" : r.GetString(1),
+            NickName = r.IsDBNull(2) ? "" : r.GetString(2),
+            Email = r.IsDBNull(3) ? "" : r.GetString(3),
+            Avatar = r.IsDBNull(4) ? "" : r.GetString(4)
+        }, p);
+        return list.Count > 0 ? list[0] : null;
+    }
+
+    public static async Task<User> GetUserByUserNameAsync(string userName)
+    {
+        // 创建 SqlParameter 对象。
+        // 明确指定 SqlDbType.NVarChar 和长度 50，这有助于数据库优化查询计划，并防止截断。
+        const string sql = "SELECT Id,UserName,NickName,Password,Email,Avatar FROM Users WHERE UserName=@UserName";
+        var p = new SqlParameter("@UserName", SqlDbType.NVarChar, 50) { Value = userName };
+        // 调用之前封装的 DbHelper.ExecuteTable 方法执行查询，获取结果集
+        var list = await DbHelper.QueryAsync<User>(sql, r => new User
+        {
+            Id = r.GetInt32(0),
+            UserName = r.IsDBNull(1) ? "" : r.GetString(1),
+            NickName = r.IsDBNull(2) ? "" : r.GetString(2),
+            Email = r.IsDBNull(3) ? "" : r.GetString(3),
+            Avatar = r.IsDBNull(4) ? "" : r.GetString(4)
+        }, p);
+        return list.Count > 0 ? list[0] : null;
     }
 
     // 私有辅助方法：快速构造一个"失败"结果对象，统一格式、减少重复代码
@@ -132,5 +146,11 @@ public static class AuthService
     {
         // 使用 Convert.ToInt32 将返回的 object 类型结果转换为 int。
         return Convert.ToInt32(DbHelper.ExecuteScalar("SELECT COUNT(*) FROM Users"));
+    }
+
+    public static async Task<int> CountUsersAsync()
+    {
+        // 使用 Convert.ToInt32 将返回的 object 类型结果转换为 int。
+        return Convert.ToInt32(await DbHelper.ExecuteScalarAsync("SELECT COUNT(*) FROM Users"));
     }
 }

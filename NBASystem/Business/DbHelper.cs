@@ -1,6 +1,7 @@
 ﻿using NBA_System.App_Code;
 using System;
-using System.Configuration; 
+using System.Configuration;
+using System.Threading.Tasks;
 using System.Data;          
 using System.Data.SqlClient;
 using System.Collections.Generic;
@@ -15,8 +16,52 @@ public static class DbHelper
     private static readonly string ConnStr =
         ConfigurationManager.ConnectionStrings["NBAConnectionString"].ConnectionString;
 
+    public static async Task<int> ExecuteNonQueryAsync(string sql, params SqlParameter[] parameters)
+    {
+        using (var conn = new SqlConnection(ConnStr))
+        using (var cmd = new SqlCommand(sql, conn))
+        {
+            AddParameters(cmd, parameters); 
+            await conn.OpenAsync();  // // 异步开连接：等待数据库响应时，当前线程可以回去处理别的请求
+            return await cmd.ExecuteNonQueryAsync(); //异步执行写操作，不再阻塞线程
+        }
+    }
+
+    public static async Task<object> ExecuteScalarAsync(string sql,params SqlParameter[] parameters)
+    {
+        using(var conn = new SqlConnection(ConnStr))
+        using (var cmd = new SqlCommand(sql,conn))
+        {
+            AddParameters(cmd, parameters);
+            await conn.OpenAsync();
+            return await cmd.ExecuteScalarAsync(); //// 异步取第一行第一列
+        }
+    }
+
+    // 异步查询多行并映射为实体列表
+    public static async Task<List<T>> QueryAsync<T>(string sql, Func<System.Data.SqlClient.SqlDataReader, T> map,
+    params System.Data.SqlClient.SqlParameter[] parameters)
+    {
+        var list = new List<T>();
+        using (var conn = new SqlConnection(ConnStr))
+        using (var cmd = new SqlCommand(sql, conn))
+        {
+            AddParameters(cmd, parameters);
+            await conn.OpenAsync();
+            using (var reader = await cmd.ExecuteReaderAsync(CommandBehavior.CloseConnection))
+            {
+                while (await reader.ReadAsync()) //// 异步读取每一行
+                {
+                    list.Add(map(reader));
+                }
+            }
+            return list;
+
+        }
+    }
     // 执行非查询 SQL（INSERT / UPDATE / DELETE），返回受影响的行数
-    // 参数 sql：要执行的 SQL 语句，其中可变数据用 @参数名 占位（防 SQL 注入）
+    // 参数 sql：要执
+    // 行的 SQL 语句，其中可变数据用 @参数名 占位（防 SQL 注入）
     // 参数 parameters：与 SQL 中 @参数名 对应的参数数组；params 表示可传多个或省略
     // 返回值：受影响行数，大于 0 表示操作成功
     public static int ExecuteNonQuery(string sql, params SqlParameter[] parameters)
@@ -46,45 +91,6 @@ public static class DbHelper
             conn.Open();                                // 打开连接
             return cmd.ExecuteScalar();                 // 执行查询，返回标量结果
         }
-    }
-
-    public static object ExecuteTable(string sql, params SqlParameter[] parameters)
-    {
-        using (var conn = new SqlConnection(ConnStr))   // 创建连接对象
-        using (var cmd = new SqlCommand(sql, conn))     // 创建命令对象
-        {
-            if(parameters != null && parameters.Length > 0)
-            {
-                cmd.Parameters.AddRange(parameters);
-            }
-            using (var da = new SqlDataAdapter(cmd))
-            {
-                var dt = new DataTable();
-                da.Fill(dt);
-                return dt;
-            }
-        }
-    }
-
-    // 按用户名查询用户资料；查不到返回 null
-    public static User GetUserByUserName(string userName)
-    {
-        const string sql = "SELECT Id, UserName, NickName, Password, Email, Avatar FROM Users WHERE UserName=@UserName";
-        var p = new SqlParameter("@UserName", SqlDbType.NVarChar, 50) { Value = userName };
-        DataTable dt = (DataTable)DbHelper.ExecuteTable(sql, p);
-        if (dt.Rows.Count == 0) return null;
-        // 获取结果集中的第一行
-        DataRow row = dt.Rows[0];
-        return new User
-        {
-            Id = Convert.ToInt32(row["Id"]),
-            // 使用 ToString() 将数据库字段转换为字符串。
-            UserName = row["UserName"].ToString(),
-            NickName = row["NickName"].ToString(),
-            Password = row["Password"].ToString(),
-            Email = row["Email"].ToString(),
-            Avatar = row["Avatar"].ToString()
-        };
     }
 
     // 泛型查询：把查询结果逐行映射为实体列表
