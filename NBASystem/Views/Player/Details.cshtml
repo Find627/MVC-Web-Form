@@ -3,6 +3,7 @@
 @{
     Layout = "~/Views/Shared/_FrontLayout.cshtml";
     ViewBag.Title = Model.Name;
+    var a = ViewData["a"] as int?;
 }
 <a class="btn" href="@Url.Action("List", "Player")" onclick="if (history.length > 1) { history.back(); return false; }">← 返回</a>
 

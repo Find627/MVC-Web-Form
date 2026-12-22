@@ -6,9 +6,11 @@ using System.Linq;
 using System.Threading.Tasks;
 using System.Web;
 using System.Web.Mvc;
+using System.Web.SessionState;
 
 namespace NBASystem.Controllers
 {
+    [SessionState(SessionStateBehavior.ReadOnly)]
     [RoleAuthorize("User","Admin")]
         public class TeamController : BaseController
         {

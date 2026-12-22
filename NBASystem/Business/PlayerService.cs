@@ -12,14 +12,14 @@ namespace NBASystem.Business
         public static class PlayerService
         {
             // 球员列表：一次 JOIN 带出球队名，避免"查球员再逐个查球队"的 N+1 问题
-            public static async Task<List<Player>> GetAll()
-            {
-                const string sql = @"SELECT p.Id,p.Name,p.JerseyNumber,p.Height,p.Weight,
-                                        p.Age,p.Avatar,p.TeamId,ISNULL(t.TeamName,N'') 
-                                 FROM dbo.Players p LEFT JOIN dbo.Teams t ON p.TeamId=t.Id
-                                 ORDER BY p.JerseyNumber, p.Id";
-                return  QueryPlayers(sql);
-            }
+            //public static async Task<List<Player>> GetAll()
+            //{
+            //    const string sql = @"SELECT p.Id,p.Name,p.JerseyNumber,p.Height,p.Weight,
+            //                            p.Age,p.Avatar,p.TeamId,ISNULL(t.TeamName,N'') 
+            //                     FROM dbo.Players p LEFT JOIN dbo.Teams t ON p.TeamId=t.Id
+            //                     ORDER BY p.JerseyNumber, p.Id";
+            //    return  QueryPlayers(sql);
+            //}
 
         public static async Task<List<Player>> GetAllAsync()
         {
@@ -31,14 +31,14 @@ namespace NBASystem.Business
         }
 
         // 按球队筛选球员，供球队详情页显示阵容
-        public static List<Player> GetByTeam(int teamId)
-            {
-                const string sql = @"SELECT p.Id,p.Name,p.JerseyNumber,p.Height,p.Weight,
-                                        p.Age,p.Avatar,p.TeamId,ISNULL(t.TeamName,N'') 
-                                 FROM dbo.Players p LEFT JOIN dbo.Teams t ON p.TeamId=t.Id
-                                 WHERE p.TeamId=@TeamId ORDER BY p.JerseyNumber";
-                return QueryPlayers(sql, new SqlParameter("@TeamId", teamId));
-            }
+        //public static List<Player> GetByTeam(int teamId)
+        //    {
+        //        const string sql = @"SELECT p.Id,p.Name,p.JerseyNumber,p.Height,p.Weight,
+        //                                p.Age,p.Avatar,p.TeamId,ISNULL(t.TeamName,N'') 
+        //                         FROM dbo.Players p LEFT JOIN dbo.Teams t ON p.TeamId=t.Id
+        //                         WHERE p.TeamId=@TeamId ORDER BY p.JerseyNumber";
+        //        return QueryPlayers(sql, new SqlParameter("@TeamId", teamId));
+        //    }
 
         public static async Task<List<Player>> GetByTeamAsync(int teamId)
         {

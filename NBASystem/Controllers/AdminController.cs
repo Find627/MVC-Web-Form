@@ -95,7 +95,7 @@ namespace NBASystem.Controllers
 
         // 球员新增AvatarFile 为页面上传的头像文件
         [HttpPost]
-        public ActionResult PlayerSave(Player model, HttpPostedFileBase AvatarFile)
+        public async Task<ActionResult> PlayerSave(Player model, HttpPostedFileBase AvatarFile)
         {
             // 服务端兜底校验：姓名必填，数字字段不能为负（前端 required/min 被绕过时仍拦截）
             if (string.IsNullOrWhiteSpace(model.Name) || model.JerseyNumber < 0
@@ -113,11 +113,11 @@ namespace NBASystem.Controllers
                 string oldAvatar = null;
                 if (model.Id > 0)
                 {
-                    var oldPlayer = PlayerService.GetById(model.Id);
+                    var oldPlayer = await PlayerService.GetByIdAsync(model.Id);
                     oldAvatar = oldPlayer == null ? null : oldPlayer.Avatar;
                 }
                 model.Avatar = newAvatar;
-                bool saved = model.Id > 0 ? PlayerService.Update(model) : PlayerService.Insert(model) > 0;
+                bool saved = model.Id > 0 ? await PlayerService.UpdateAsync(model) : await PlayerService.InsertAsync(model) > 0;
                 if (saved)
                 {
                     UploadHelper.DeleteUploadedFile(oldAvatar);
@@ -125,8 +125,8 @@ namespace NBASystem.Controllers
             }
             else
             {
-                if (model.Id > 0) PlayerService.Update(model);
-                else PlayerService.Insert(model);
+                if (model.Id > 0) await PlayerService.UpdateAsync(model);
+                else await PlayerService.InsertAsync(model);
             }
 
             return SaveSuccess("球员信息已保存", "PlayerManage");
@@ -134,9 +134,9 @@ namespace NBASystem.Controllers
 
         // 球员删除（POST）
         [HttpPost]
-        public ActionResult PlayerDelete(int id)
+        public async Task<ActionResult> PlayerDelete(int id)
         {
-            bool ok = PlayerService.Delete(id);
+            bool ok = await PlayerService.DeleteAsync(id);
             return DeleteResult(ok, "球员管理", "PlayerManage");
         }
 

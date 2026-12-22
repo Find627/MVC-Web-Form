@@ -8,10 +8,7 @@ using System.Threading.Tasks;// 引入 SqlParameter、SqlException
 public static class AuthService
 {
     // 登录校验：根据身份到对应的表验证用户名和密码是否正确
-    // 参数 role：登录身份（普通用户 / 管理员）
-    // 参数 userName：用户输入的用户名
-    // 参数 password：用户输入的密码
-    // 返回值：AuthResult：成功则 Success=true，否则携带错误提示
+
     public static AuthResult Login(LoginRole role, string userName, string password)
     {
         // 第 1 步：空值校验——用户名或密码为空直接返回错误，避免无意义的数据库查询
@@ -51,13 +48,7 @@ public static class AuthService
     }
 
     // 注册普通用户
-    // 校验顺序：空值 → 密码二次确认 → 用户名重复 → 写入数据库
-    // 昵称默认取用户名，头像留空（当前表单不收集这两项）
-    // 参数 userName：用户名
-    // 参数 email：邮箱
-    // 参数 password：密码
-    // 参数 confirmPassword：确认密码，必须与 password 完全一致
-    // 返回值：AuthResult：成功或失败的提示信息
+
     public static AuthResult Register(
         string userName, string email, string password, string confirmPassword)
     {
