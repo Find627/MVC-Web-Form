@@ -3,6 +3,58 @@
   "WorkspaceRootPath": "D:\\visual studio project\\NBASystem\\",
   "Documents": [
     {
+      "AbsoluteMoniker": "D:0:0:{BD839800-B688-4539-AF34-10D53BDF5562}|NBASystem.TestConsole\\NBASystem.TestConsole.csproj|D:\\visual studio project\\NBASystem\\nbasystem.testconsole\\program.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}",
+      "RelativeMoniker": "D:0:0:{BD839800-B688-4539-AF34-10D53BDF5562}|NBASystem.TestConsole\\NBASystem.TestConsole.csproj|solutionrelative:nbasystem.testconsole\\program.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}"
+    },
+    {
+      "AbsoluteMoniker": "D:0:0:{C082CECF-B319-4430-9183-E4FF7DD58AF9}|NBASystem\\NBASystem.csproj|D:\\visual studio project\\NBASystem\\nbasystem\\controllers\\basecontroller.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}",
+      "RelativeMoniker": "D:0:0:{C082CECF-B319-4430-9183-E4FF7DD58AF9}|NBASystem\\NBASystem.csproj|solutionrelative:nbasystem\\controllers\\basecontroller.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}"
+    },
+    {
+      "AbsoluteMoniker": "D:0:0:{C082CECF-B319-4430-9183-E4FF7DD58AF9}|NBASystem\\NBASystem.csproj|D:\\visual studio project\\NBASystem\\nbasystem\\controllers\\adminonlyattribute.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}",
+      "RelativeMoniker": "D:0:0:{C082CECF-B319-4430-9183-E4FF7DD58AF9}|NBASystem\\NBASystem.csproj|solutionrelative:nbasystem\\controllers\\adminonlyattribute.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}"
+    },
+    {
+      "AbsoluteMoniker": "D:0:0:{C082CECF-B319-4430-9183-E4FF7DD58AF9}|NBASystem\\NBASystem.csproj|D:\\visual studio project\\NBASystem\\nbasystem\\controllers\\admincontroller.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}",
+      "RelativeMoniker": "D:0:0:{C082CECF-B319-4430-9183-E4FF7DD58AF9}|NBASystem\\NBASystem.csproj|solutionrelative:nbasystem\\controllers\\admincontroller.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}"
+    },
+    {
+      "AbsoluteMoniker": "D:0:0:{C082CECF-B319-4430-9183-E4FF7DD58AF9}|NBASystem\\NBASystem.csproj|D:\\visual studio project\\NBASystem\\nbasystem\\controllers\\homecontroller.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}",
+      "RelativeMoniker": "D:0:0:{C082CECF-B319-4430-9183-E4FF7DD58AF9}|NBASystem\\NBASystem.csproj|solutionrelative:nbasystem\\controllers\\homecontroller.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}"
+    },
+    {
+      "AbsoluteMoniker": "D:0:0:{C082CECF-B319-4430-9183-E4FF7DD58AF9}|NBASystem\\NBASystem.csproj|D:\\visual studio project\\NBASystem\\nbasystem\\controllers\\playercontroller.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}",
+      "RelativeMoniker": "D:0:0:{C082CECF-B319-4430-9183-E4FF7DD58AF9}|NBASystem\\NBASystem.csproj|solutionrelative:nbasystem\\controllers\\playercontroller.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}"
+    },
+    {
+      "AbsoluteMoniker": "D:0:0:{C082CECF-B319-4430-9183-E4FF7DD58AF9}|NBASystem\\NBASystem.csproj|D:\\visual studio project\\NBASystem\\nbasystem\\controllers\\roleauthorizeattribute.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}",
+      "RelativeMoniker": "D:0:0:{C082CECF-B319-4430-9183-E4FF7DD58AF9}|NBASystem\\NBASystem.csproj|solutionrelative:nbasystem\\controllers\\roleauthorizeattribute.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}"
+    },
+    {
+      "AbsoluteMoniker": "D:0:0:{C082CECF-B319-4430-9183-E4FF7DD58AF9}|NBASystem\\NBASystem.csproj|D:\\visual studio project\\NBASystem\\nbasystem\\controllers\\teamcontroller.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}",
+      "RelativeMoniker": "D:0:0:{C082CECF-B319-4430-9183-E4FF7DD58AF9}|NBASystem\\NBASystem.csproj|solutionrelative:nbasystem\\controllers\\teamcontroller.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}"
+    },
+    {
+      "AbsoluteMoniker": "D:0:0:{C082CECF-B319-4430-9183-E4FF7DD58AF9}|NBASystem\\NBASystem.csproj|D:\\visual studio project\\NBASystem\\nbasystem\\business\\userservice.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}",
+      "RelativeMoniker": "D:0:0:{C082CECF-B319-4430-9183-E4FF7DD58AF9}|NBASystem\\NBASystem.csproj|solutionrelative:nbasystem\\business\\userservice.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}"
+    },
+    {
+      "AbsoluteMoniker": "D:0:0:{C082CECF-B319-4430-9183-E4FF7DD58AF9}|NBASystem\\NBASystem.csproj|D:\\visual studio project\\NBASystem\\nbasystem\\business\\uploadhelper.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}",
+      "RelativeMoniker": "D:0:0:{C082CECF-B319-4430-9183-E4FF7DD58AF9}|NBASystem\\NBASystem.csproj|solutionrelative:nbasystem\\business\\uploadhelper.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}"
+    },
+    {
+      "AbsoluteMoniker": "D:0:0:{C082CECF-B319-4430-9183-E4FF7DD58AF9}|NBASystem\\NBASystem.csproj|D:\\visual studio project\\NBASystem\\nbasystem\\business\\teamservice.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}",
+      "RelativeMoniker": "D:0:0:{C082CECF-B319-4430-9183-E4FF7DD58AF9}|NBASystem\\NBASystem.csproj|solutionrelative:nbasystem\\business\\teamservice.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}"
+    },
+    {
+      "AbsoluteMoniker": "D:0:0:{C082CECF-B319-4430-9183-E4FF7DD58AF9}|NBASystem\\NBASystem.csproj|D:\\visual studio project\\NBASystem\\nbasystem\\business\\playerservice.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}",
+      "RelativeMoniker": "D:0:0:{C082CECF-B319-4430-9183-E4FF7DD58AF9}|NBASystem\\NBASystem.csproj|solutionrelative:nbasystem\\business\\playerservice.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}"
+    },
+    {
+      "AbsoluteMoniker": "D:0:0:{C082CECF-B319-4430-9183-E4FF7DD58AF9}|NBASystem\\NBASystem.csproj|D:\\visual studio project\\NBASystem\\nbasystem\\business\\dbhelper.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}",
+      "RelativeMoniker": "D:0:0:{C082CECF-B319-4430-9183-E4FF7DD58AF9}|NBASystem\\NBASystem.csproj|solutionrelative:nbasystem\\business\\dbhelper.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}"
+    },
+    {
       "AbsoluteMoniker": "D:0:0:{C082CECF-B319-4430-9183-E4FF7DD58AF9}|NBASystem\\NBASystem.csproj|D:\\visual studio project\\NBASystem\\nbasystem\\login.aspx||{57312C73-6202-49E9-B1E1-40EA1A6DC1F6}",
       "RelativeMoniker": "D:0:0:{C082CECF-B319-4430-9183-E4FF7DD58AF9}|NBASystem\\NBASystem.csproj|solutionrelative:nbasystem\\login.aspx||{57312C73-6202-49E9-B1E1-40EA1A6DC1F6}"
     },
@@ -34,36 +86,12 @@
       "RelativeMoniker": "D:0:0:{C082CECF-B319-4430-9183-E4FF7DD58AF9}|NBASystem\\NBASystem.csproj|solutionrelative:nbasystem\\css\\app.css||{A5401142-F49D-43DB-90B1-F57BA349E55C}"
     },
     {
-      "AbsoluteMoniker": "D:0:0:{C082CECF-B319-4430-9183-E4FF7DD58AF9}|NBASystem\\NBASystem.csproj|D:\\visual studio project\\NBASystem\\nbasystem\\controllers\\admincontroller.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}",
-      "RelativeMoniker": "D:0:0:{C082CECF-B319-4430-9183-E4FF7DD58AF9}|NBASystem\\NBASystem.csproj|solutionrelative:nbasystem\\controllers\\admincontroller.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}"
-    },
-    {
-      "AbsoluteMoniker": "D:0:0:{C082CECF-B319-4430-9183-E4FF7DD58AF9}|NBASystem\\NBASystem.csproj|D:\\visual studio project\\NBASystem\\nbasystem\\business\\playerservice.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}",
-      "RelativeMoniker": "D:0:0:{C082CECF-B319-4430-9183-E4FF7DD58AF9}|NBASystem\\NBASystem.csproj|solutionrelative:nbasystem\\business\\playerservice.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}"
-    },
-    {
       "AbsoluteMoniker": "D:0:0:{C082CECF-B319-4430-9183-E4FF7DD58AF9}|NBASystem\\NBASystem.csproj|D:\\visual studio project\\NBASystem\\nbasystem\\business\\models.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}",
       "RelativeMoniker": "D:0:0:{C082CECF-B319-4430-9183-E4FF7DD58AF9}|NBASystem\\NBASystem.csproj|solutionrelative:nbasystem\\business\\models.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}"
     },
     {
-      "AbsoluteMoniker": "D:0:0:{C082CECF-B319-4430-9183-E4FF7DD58AF9}|NBASystem\\NBASystem.csproj|D:\\visual studio project\\NBASystem\\nbasystem\\business\\dbhelper.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}",
-      "RelativeMoniker": "D:0:0:{C082CECF-B319-4430-9183-E4FF7DD58AF9}|NBASystem\\NBASystem.csproj|solutionrelative:nbasystem\\business\\dbhelper.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}"
-    },
-    {
       "AbsoluteMoniker": "D:0:0:{C082CECF-B319-4430-9183-E4FF7DD58AF9}|NBASystem\\NBASystem.csproj|D:\\visual studio project\\NBASystem\\nbasystem\\business\\authservice.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}",
       "RelativeMoniker": "D:0:0:{C082CECF-B319-4430-9183-E4FF7DD58AF9}|NBASystem\\NBASystem.csproj|solutionrelative:nbasystem\\business\\authservice.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}"
-    },
-    {
-      "AbsoluteMoniker": "D:0:0:{C082CECF-B319-4430-9183-E4FF7DD58AF9}|NBASystem\\NBASystem.csproj|D:\\visual studio project\\NBASystem\\nbasystem\\business\\teamservice.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}",
-      "RelativeMoniker": "D:0:0:{C082CECF-B319-4430-9183-E4FF7DD58AF9}|NBASystem\\NBASystem.csproj|solutionrelative:nbasystem\\business\\teamservice.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}"
-    },
-    {
-      "AbsoluteMoniker": "D:0:0:{C082CECF-B319-4430-9183-E4FF7DD58AF9}|NBASystem\\NBASystem.csproj|D:\\visual studio project\\NBASystem\\nbasystem\\controllers\\teamcontroller.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}",
-      "RelativeMoniker": "D:0:0:{C082CECF-B319-4430-9183-E4FF7DD58AF9}|NBASystem\\NBASystem.csproj|solutionrelative:nbasystem\\controllers\\teamcontroller.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}"
-    },
-    {
-      "AbsoluteMoniker": "D:0:0:{C082CECF-B319-4430-9183-E4FF7DD58AF9}|NBASystem\\NBASystem.csproj|D:\\visual studio project\\NBASystem\\nbasystem\\controllers\\playercontroller.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}",
-      "RelativeMoniker": "D:0:0:{C082CECF-B319-4430-9183-E4FF7DD58AF9}|NBASystem\\NBASystem.csproj|solutionrelative:nbasystem\\controllers\\playercontroller.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}"
     },
     {
       "AbsoluteMoniker": "D:0:0:{C082CECF-B319-4430-9183-E4FF7DD58AF9}|NBASystem\\NBASystem.csproj|D:\\visual studio project\\NBASystem\\nbasystem\\views\\player\\list.cshtml||{40D31677-CBC0-4297-A9EF-89D907823A98}",
@@ -78,40 +106,12 @@
       "RelativeMoniker": "D:0:0:{C082CECF-B319-4430-9183-E4FF7DD58AF9}|NBASystem\\NBASystem.csproj|solutionrelative:nbasystem\\views\\team\\list.cshtml||{40D31677-CBC0-4297-A9EF-89D907823A98}"
     },
     {
-      "AbsoluteMoniker": "D:0:0:{C082CECF-B319-4430-9183-E4FF7DD58AF9}|NBASystem\\NBASystem.csproj|D:\\visual studio project\\NBASystem\\nbasystem\\controllers\\adminonlyattribute.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}",
-      "RelativeMoniker": "D:0:0:{C082CECF-B319-4430-9183-E4FF7DD58AF9}|NBASystem\\NBASystem.csproj|solutionrelative:nbasystem\\controllers\\adminonlyattribute.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}"
-    },
-    {
-      "AbsoluteMoniker": "D:0:0:{C082CECF-B319-4430-9183-E4FF7DD58AF9}|NBASystem\\NBASystem.csproj|D:\\visual studio project\\NBASystem\\nbasystem\\controllers\\roleauthorizeattribute.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}",
-      "RelativeMoniker": "D:0:0:{C082CECF-B319-4430-9183-E4FF7DD58AF9}|NBASystem\\NBASystem.csproj|solutionrelative:nbasystem\\controllers\\roleauthorizeattribute.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}"
-    },
-    {
       "AbsoluteMoniker": "D:0:0:{C082CECF-B319-4430-9183-E4FF7DD58AF9}|NBASystem\\NBASystem.csproj|D:\\visual studio project\\NBASystem\\nbasystem\\usercontrol\\webusercontrol.ascx.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}",
       "RelativeMoniker": "D:0:0:{C082CECF-B319-4430-9183-E4FF7DD58AF9}|NBASystem\\NBASystem.csproj|solutionrelative:nbasystem\\usercontrol\\webusercontrol.ascx.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}"
     },
     {
       "AbsoluteMoniker": "D:0:0:{C082CECF-B319-4430-9183-E4FF7DD58AF9}|NBASystem\\NBASystem.csproj|D:\\visual studio project\\NBASystem\\nbasystem\\usercontrol\\webusercontrol.ascx||{F390D63C-F7D8-4E74-AA04-57C1ECF53D4D}",
       "RelativeMoniker": "D:0:0:{C082CECF-B319-4430-9183-E4FF7DD58AF9}|NBASystem\\NBASystem.csproj|solutionrelative:nbasystem\\usercontrol\\webusercontrol.ascx||{F390D63C-F7D8-4E74-AA04-57C1ECF53D4D}"
-    },
-    {
-      "AbsoluteMoniker": "D:0:0:{C082CECF-B319-4430-9183-E4FF7DD58AF9}|NBASystem\\NBASystem.csproj|D:\\visual studio project\\NBASystem\\nbasystem\\controllers\\basecontroller.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}",
-      "RelativeMoniker": "D:0:0:{C082CECF-B319-4430-9183-E4FF7DD58AF9}|NBASystem\\NBASystem.csproj|solutionrelative:nbasystem\\controllers\\basecontroller.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}"
-    },
-    {
-      "AbsoluteMoniker": "D:0:0:{C082CECF-B319-4430-9183-E4FF7DD58AF9}|NBASystem\\NBASystem.csproj|D:\\visual studio project\\NBASystem\\nbasystem\\controllers\\homecontroller.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}",
-      "RelativeMoniker": "D:0:0:{C082CECF-B319-4430-9183-E4FF7DD58AF9}|NBASystem\\NBASystem.csproj|solutionrelative:nbasystem\\controllers\\homecontroller.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}"
-    },
-    {
-      "AbsoluteMoniker": "D:0:0:{BD839800-B688-4539-AF34-10D53BDF5562}|NBASystem.TestConsole\\NBASystem.TestConsole.csproj|D:\\visual studio project\\NBASystem\\nbasystem.testconsole\\program.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}",
-      "RelativeMoniker": "D:0:0:{BD839800-B688-4539-AF34-10D53BDF5562}|NBASystem.TestConsole\\NBASystem.TestConsole.csproj|solutionrelative:nbasystem.testconsole\\program.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}"
-    },
-    {
-      "AbsoluteMoniker": "D:0:0:{C082CECF-B319-4430-9183-E4FF7DD58AF9}|NBASystem\\NBASystem.csproj|D:\\visual studio project\\NBASystem\\nbasystem\\business\\userservice.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}",
-      "RelativeMoniker": "D:0:0:{C082CECF-B319-4430-9183-E4FF7DD58AF9}|NBASystem\\NBASystem.csproj|solutionrelative:nbasystem\\business\\userservice.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}"
-    },
-    {
-      "AbsoluteMoniker": "D:0:0:{C082CECF-B319-4430-9183-E4FF7DD58AF9}|NBASystem\\NBASystem.csproj|D:\\visual studio project\\NBASystem\\nbasystem\\business\\uploadhelper.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}",
-      "RelativeMoniker": "D:0:0:{C082CECF-B319-4430-9183-E4FF7DD58AF9}|NBASystem\\NBASystem.csproj|solutionrelative:nbasystem\\business\\uploadhelper.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}"
     },
     {
       "AbsoluteMoniker": "D:0:0:{C082CECF-B319-4430-9183-E4FF7DD58AF9}|NBASystem\\NBASystem.csproj|D:\\visual studio project\\NBASystem\\nbasystem\\models\\homevm.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}",
@@ -227,11 +227,15 @@
       "DocumentGroups": [
         {
           "DockedHeight": 200,
-          "SelectedChildIndex": 9,
+          "SelectedChildIndex": 10,
           "Children": [
             {
+              "$type": "Bookmark",
+              "Name": "ST:0:0:{40ea2e6b-2121-4bb8-a43e-c83c04b51041}"
+            },
+            {
               "$type": "Document",
-              "DocumentIndex": 18,
+              "DocumentIndex": 25,
               "Title": "List.cshtml",
               "DocumentMoniker": "D:\\visual studio project\\NBASystem\\NBASystem\\Views\\Team\\List.cshtml",
               "RelativeDocumentMoniker": "NBASystem\\Views\\Team\\List.cshtml",
@@ -245,7 +249,7 @@
             },
             {
               "$type": "Document",
-              "DocumentIndex": 7,
+              "DocumentIndex": 20,
               "Title": "app.css",
               "DocumentMoniker": "D:\\visual studio project\\NBASystem\\NBASystem\\Css\\app.css",
               "RelativeDocumentMoniker": "NBASystem\\Css\\app.css",
@@ -259,7 +263,7 @@
             },
             {
               "$type": "Document",
-              "DocumentIndex": 6,
+              "DocumentIndex": 19,
               "Title": "style.css",
               "DocumentMoniker": "D:\\visual studio project\\NBASystem\\NBASystem\\Css\\style.css",
               "RelativeDocumentMoniker": "NBASystem\\Css\\style.css",
@@ -281,20 +285,261 @@
             },
             {
               "$type": "Document",
+              "DocumentIndex": 52,
+              "Title": "Details.cshtml",
+              "DocumentMoniker": "C:\\Users\\\u8D56\u6C38\u948A\\AppData\\Local\\Temp\\CopilotBaseline\\Deleted\\869904824\\Details.cshtml",
+              "ToolTip": "C:\\Users\\\u8D56\u6C38\u948A\\AppData\\Local\\Temp\\CopilotBaseline\\Deleted\\869904824\\Details.cshtml",
+              "ViewState": "AgIAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAA==",
+              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000759|",
+              "WhenOpened": "2026-12-15T06:35:18.517Z",
+              "OwnerCaption": "%3"
+            },
+            {
+              "$type": "Document",
+              "DocumentIndex": 51,
+              "Title": "Models.cs",
+              "DocumentMoniker": "D:\\visual studio project\\NBASystem\\NBASystem\\App_Code\\Models.cs",
+              "RelativeDocumentMoniker": "NBASystem\\App_Code\\Models.cs",
+              "ToolTip": "D:\\visual studio project\\NBASystem\\NBASystem\\App_Code\\Models.cs",
+              "RelativeToolTip": "NBASystem\\App_Code\\Models.cs",
+              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000738|",
+              "WhenOpened": "2026-12-14T08:58:01.312Z",
+              "OwnerCaption": "%3"
+            },
+            {
+              "$type": "Document",
               "DocumentIndex": 5,
-              "Title": "admin.js",
-              "DocumentMoniker": "D:\\visual studio project\\NBASystem\\NBASystem\\Scripts\\admin.js",
-              "RelativeDocumentMoniker": "NBASystem\\Scripts\\admin.js",
-              "ToolTip": "D:\\visual studio project\\NBASystem\\NBASystem\\Scripts\\admin.js",
-              "RelativeToolTip": "NBASystem\\Scripts\\admin.js",
-              "ViewState": "AgIAAAAAAAAAAAAAAAAAABUAAAAmAAAAAAAAAA==",
-              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.001646|",
-              "WhenOpened": "2026-12-16T01:24:56.178Z",
+              "Title": "PlayerController.cs",
+              "DocumentMoniker": "D:\\visual studio project\\NBASystem\\NBASystem\\Controllers\\PlayerController.cs",
+              "RelativeDocumentMoniker": "NBASystem\\Controllers\\PlayerController.cs",
+              "ToolTip": "D:\\visual studio project\\NBASystem\\NBASystem\\Controllers\\PlayerController.cs",
+              "RelativeToolTip": "NBASystem\\Controllers\\PlayerController.cs",
+              "ViewState": "AgIAAAYAAAAAAAAAAAAAAB8AAAAeAAAAAAAAAA==",
+              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000738|",
+              "WhenOpened": "2026-12-15T03:58:40.683Z",
+              "OwnerCaption": "%2"
+            },
+            {
+              "$type": "Document",
+              "DocumentIndex": 4,
+              "Title": "HomeController.cs",
+              "DocumentMoniker": "D:\\visual studio project\\NBASystem\\NBASystem\\Controllers\\HomeController.cs",
+              "RelativeDocumentMoniker": "NBASystem\\Controllers\\HomeController.cs",
+              "ToolTip": "D:\\visual studio project\\NBASystem\\NBASystem\\Controllers\\HomeController.cs",
+              "RelativeToolTip": "NBASystem\\Controllers\\HomeController.cs",
+              "ViewState": "AgIAAAAAAAAAAAAAAAAAABIAAABRAAAAAAAAAA==",
+              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000738|",
+              "WhenOpened": "2026-12-15T02:05:13.827Z",
+              "OwnerCaption": "%2"
+            },
+            {
+              "$type": "Document",
+              "DocumentIndex": 0,
+              "Title": "Program.cs",
+              "DocumentMoniker": "D:\\visual studio project\\NBASystem\\NBASystem.TestConsole\\Program.cs",
+              "RelativeDocumentMoniker": "NBASystem.TestConsole\\Program.cs",
+              "ToolTip": "D:\\visual studio project\\NBASystem\\NBASystem.TestConsole\\Program.cs",
+              "RelativeToolTip": "NBASystem.TestConsole\\Program.cs",
+              "ViewState": "AgIAAAAAAAAAAAAAAAAowB8AAAAAAAAAAAAAAA==",
+              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000738|",
+              "WhenOpened": "2026-12-16T07:53:38.856Z",
+              "EditorCaption": "",
+              "OwnerCaption": "%2"
+            },
+            {
+              "$type": "Document",
+              "DocumentIndex": 53,
+              "Title": "App.config",
+              "DocumentMoniker": "C:\\Users\\\u8D56\u6C38\u948A\\AppData\\Local\\Temp\\CopilotBaseline\\Deleted\\1200653160\\App.config",
+              "ToolTip": "C:\\Users\\\u8D56\u6C38\u948A\\AppData\\Local\\Temp\\CopilotBaseline\\Deleted\\1200653160\\App.config",
+              "ViewState": "AgIAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAA==",
+              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000601|",
+              "WhenOpened": "2026-12-17T07:15:00.703Z",
+              "OwnerCaption": "%3"
+            },
+            {
+              "$type": "Document",
+              "DocumentIndex": 1,
+              "Title": "BaseController.cs",
+              "DocumentMoniker": "D:\\visual studio project\\NBASystem\\NBASystem\\Controllers\\BaseController.cs",
+              "RelativeDocumentMoniker": "NBASystem\\Controllers\\BaseController.cs",
+              "ToolTip": "D:\\visual studio project\\NBASystem\\NBASystem\\Controllers\\BaseController.cs",
+              "RelativeToolTip": "NBASystem\\Controllers\\BaseController.cs",
+              "ViewState": "AgIAAAAAAAAAAAAAAAAAAAUAAAAAAAAAAAAAAA==",
+              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000738|",
+              "WhenOpened": "2026-12-15T01:35:40.889Z",
+              "OwnerCaption": "%2"
+            },
+            {
+              "$type": "Document",
+              "DocumentIndex": 2,
+              "Title": "AdminOnlyAttribute.cs",
+              "DocumentMoniker": "D:\\visual studio project\\NBASystem\\NBASystem\\Controllers\\AdminOnlyAttribute.cs",
+              "RelativeDocumentMoniker": "NBASystem\\Controllers\\AdminOnlyAttribute.cs",
+              "ToolTip": "D:\\visual studio project\\NBASystem\\NBASystem\\Controllers\\AdminOnlyAttribute.cs",
+              "RelativeToolTip": "NBASystem\\Controllers\\AdminOnlyAttribute.cs",
+              "ViewState": "AgIAAAAAAAAAAAAAAAAAABMAAAAFAAAAAAAAAA==",
+              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000738|",
+              "WhenOpened": "2026-12-15T06:31:48.544Z",
               "OwnerCaption": "%2"
             },
             {
               "$type": "Document",
               "DocumentIndex": 3,
+              "Title": "AdminController.cs",
+              "DocumentMoniker": "D:\\visual studio project\\NBASystem\\NBASystem\\Controllers\\AdminController.cs",
+              "RelativeDocumentMoniker": "NBASystem\\Controllers\\AdminController.cs",
+              "ToolTip": "D:\\visual studio project\\NBASystem\\NBASystem\\Controllers\\AdminController.cs",
+              "RelativeToolTip": "NBASystem\\Controllers\\AdminController.cs",
+              "ViewState": "AgIAAAAAAAAAAAAAAAAAAA0AAAAxAAAAAAAAAA==",
+              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000738|",
+              "WhenOpened": "2026-12-15T02:10:07.654Z",
+              "OwnerCaption": "%2"
+            },
+            {
+              "$type": "Document",
+              "DocumentIndex": 6,
+              "Title": "RoleAuthorizeAttribute.cs",
+              "DocumentMoniker": "D:\\visual studio project\\NBASystem\\NBASystem\\Controllers\\RoleAuthorizeAttribute.cs",
+              "RelativeDocumentMoniker": "NBASystem\\Controllers\\RoleAuthorizeAttribute.cs",
+              "ToolTip": "D:\\visual studio project\\NBASystem\\NBASystem\\Controllers\\RoleAuthorizeAttribute.cs",
+              "RelativeToolTip": "NBASystem\\Controllers\\RoleAuthorizeAttribute.cs",
+              "ViewState": "AgIAAAAAAAAAAAAAAAAAAA8AAAAAAAAAAAAAAA==",
+              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000738|",
+              "WhenOpened": "2026-12-17T00:48:30.233Z",
+              "OwnerCaption": "%2"
+            },
+            {
+              "$type": "Document",
+              "DocumentIndex": 7,
+              "Title": "TeamController.cs",
+              "DocumentMoniker": "D:\\visual studio project\\NBASystem\\NBASystem\\Controllers\\TeamController.cs",
+              "RelativeDocumentMoniker": "NBASystem\\Controllers\\TeamController.cs",
+              "ToolTip": "D:\\visual studio project\\NBASystem\\NBASystem\\Controllers\\TeamController.cs",
+              "RelativeToolTip": "NBASystem\\Controllers\\TeamController.cs",
+              "ViewState": "AgIAAAAAAAAAAAAAAAAAACEAAAAAAAAAAAAAAA==",
+              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000738|",
+              "WhenOpened": "2026-12-15T03:58:22.374Z",
+              "OwnerCaption": "%2"
+            },
+            {
+              "$type": "Document",
+              "DocumentIndex": 8,
+              "Title": "UserService.cs",
+              "DocumentMoniker": "D:\\visual studio project\\NBASystem\\NBASystem\\Business\\UserService.cs",
+              "RelativeDocumentMoniker": "NBASystem\\Business\\UserService.cs",
+              "ToolTip": "D:\\visual studio project\\NBASystem\\NBASystem\\Business\\UserService.cs",
+              "RelativeToolTip": "NBASystem\\Business\\UserService.cs",
+              "ViewState": "AgIAAAAAAAAAAAAAAAAAABUAAAANAAAAAAAAAA==",
+              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000738|",
+              "WhenOpened": "2026-12-15T03:46:43.271Z",
+              "OwnerCaption": "%2"
+            },
+            {
+              "$type": "Document",
+              "DocumentIndex": 9,
+              "Title": "UploadHelper.cs",
+              "DocumentMoniker": "D:\\visual studio project\\NBASystem\\NBASystem\\Business\\UploadHelper.cs",
+              "RelativeDocumentMoniker": "NBASystem\\Business\\UploadHelper.cs",
+              "ToolTip": "D:\\visual studio project\\NBASystem\\NBASystem\\Business\\UploadHelper.cs",
+              "RelativeToolTip": "NBASystem\\Business\\UploadHelper.cs",
+              "ViewState": "AgIAADQAAAAAAAAAAAAUwFkAAAAAAAAAAAAAAA==",
+              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000738|",
+              "WhenOpened": "2026-12-16T10:00:41.452Z",
+              "OwnerCaption": "%2"
+            },
+            {
+              "$type": "Document",
+              "DocumentIndex": 10,
+              "Title": "TeamService.cs",
+              "DocumentMoniker": "D:\\visual studio project\\NBASystem\\NBASystem\\Business\\TeamService.cs",
+              "RelativeDocumentMoniker": "NBASystem\\Business\\TeamService.cs",
+              "ToolTip": "D:\\visual studio project\\NBASystem\\NBASystem\\Business\\TeamService.cs",
+              "RelativeToolTip": "NBASystem\\Business\\TeamService.cs",
+              "ViewState": "AgIAAC4AAAAAAAAAAAAmwEAAAAAOAAAAAAAAAA==",
+              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000738|",
+              "WhenOpened": "2026-12-15T03:13:19.073Z",
+              "OwnerCaption": "%2"
+            },
+            {
+              "$type": "Document",
+              "DocumentIndex": 11,
+              "Title": "PlayerService.cs",
+              "DocumentMoniker": "D:\\visual studio project\\NBASystem\\NBASystem\\Business\\PlayerService.cs",
+              "RelativeDocumentMoniker": "NBASystem\\Business\\PlayerService.cs",
+              "ToolTip": "D:\\visual studio project\\NBASystem\\NBASystem\\Business\\PlayerService.cs",
+              "RelativeToolTip": "NBASystem\\Business\\PlayerService.cs",
+              "ViewState": "AgIAAAAAAAAAAAAAAAAAAF4AAAAdAAAAAAAAAA==",
+              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000738|",
+              "WhenOpened": "2026-12-15T03:09:34.885Z",
+              "OwnerCaption": "%2"
+            },
+            {
+              "$type": "Document",
+              "DocumentIndex": 12,
+              "Title": "DbHelper.cs",
+              "DocumentMoniker": "D:\\visual studio project\\NBASystem\\NBASystem\\Business\\DbHelper.cs",
+              "RelativeDocumentMoniker": "NBASystem\\Business\\DbHelper.cs",
+              "ToolTip": "D:\\visual studio project\\NBASystem\\NBASystem\\Business\\DbHelper.cs",
+              "RelativeToolTip": "NBASystem\\Business\\DbHelper.cs",
+              "ViewState": "AgIAAC0AAAAAAAAAAAAkwD4AAAAQAAAAAAAAAA==",
+              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000738|",
+              "WhenOpened": "2026-12-14T08:57:35.35Z",
+              "OwnerCaption": "%2"
+            },
+            {
+              "$type": "Document",
+              "DocumentIndex": 13,
+              "Title": "Login.aspx",
+              "DocumentMoniker": "D:\\visual studio project\\NBASystem\\NBASystem\\Login.aspx",
+              "RelativeDocumentMoniker": "NBASystem\\Login.aspx",
+              "ToolTip": "D:\\visual studio project\\NBASystem\\NBASystem\\Login.aspx",
+              "RelativeToolTip": "NBASystem\\Login.aspx",
+              "LogicalView": "7651a703-06e5-11d1-8ebd-00a0c90f26ea",
+              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000195|",
+              "WhenOpened": "2026-12-16T00:35:25.499Z",
+              "OwnerCaption": "%2"
+            },
+            {
+              "$type": "Document",
+              "DocumentIndex": 14,
+              "Title": "Login.aspx.cs",
+              "DocumentMoniker": "D:\\visual studio project\\NBASystem\\NBASystem\\Login.aspx.cs",
+              "RelativeDocumentMoniker": "NBASystem\\Login.aspx.cs",
+              "ToolTip": "D:\\visual studio project\\NBASystem\\NBASystem\\Login.aspx.cs",
+              "RelativeToolTip": "NBASystem\\Login.aspx.cs",
+              "ViewState": "AgIAAAEAAAAAAAAAAAAcwA8AAAAUAAAAAAAAAA==",
+              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000738|",
+              "WhenOpened": "2026-12-14T09:03:14.045Z",
+              "OwnerCaption": "%2"
+            },
+            {
+              "$type": "Document",
+              "DocumentIndex": 15,
+              "Title": "Site.Master",
+              "DocumentMoniker": "D:\\visual studio project\\NBASystem\\NBASystem\\Site.Master",
+              "RelativeDocumentMoniker": "NBASystem\\Site.Master",
+              "ToolTip": "D:\\visual studio project\\NBASystem\\NBASystem\\Site.Master",
+              "RelativeToolTip": "NBASystem\\Site.Master",
+              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000195|",
+              "WhenOpened": "2026-12-14T09:00:36.78Z",
+              "OwnerCaption": "%2"
+            },
+            {
+              "$type": "Document",
+              "DocumentIndex": 17,
+              "Title": "NBASystem",
+              "DocumentMoniker": "D:\\visual studio project\\NBASystem\\NBASystem\\NBASystem.csproj",
+              "RelativeDocumentMoniker": "NBASystem\\NBASystem.csproj",
+              "ToolTip": "D:\\visual studio project\\NBASystem\\NBASystem\\NBASystem.csproj",
+              "RelativeToolTip": "NBASystem\\NBASystem.csproj",
+              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.001001|",
+              "WhenOpened": "2026-12-18T03:26:28.098Z",
+              "OwnerCaption": "%2"
+            },
+            {
+              "$type": "Document",
+              "DocumentIndex": 16,
               "Title": "Web.config",
               "DocumentMoniker": "D:\\visual studio project\\NBASystem\\NBASystem\\Web.config",
               "RelativeDocumentMoniker": "NBASystem\\Web.config",
@@ -308,98 +553,20 @@
             },
             {
               "$type": "Document",
-              "DocumentIndex": 4,
-              "Title": "NBASystem",
-              "DocumentMoniker": "D:\\visual studio project\\NBASystem\\NBASystem\\NBASystem.csproj",
-              "RelativeDocumentMoniker": "NBASystem\\NBASystem.csproj",
-              "ToolTip": "D:\\visual studio project\\NBASystem\\NBASystem\\NBASystem.csproj",
-              "RelativeToolTip": "NBASystem\\NBASystem.csproj",
-              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.001001|",
-              "WhenOpened": "2026-12-18T03:26:28.098Z",
+              "DocumentIndex": 18,
+              "Title": "admin.js",
+              "DocumentMoniker": "D:\\visual studio project\\NBASystem\\NBASystem\\Scripts\\admin.js",
+              "RelativeDocumentMoniker": "NBASystem\\Scripts\\admin.js",
+              "ToolTip": "D:\\visual studio project\\NBASystem\\NBASystem\\Scripts\\admin.js",
+              "RelativeToolTip": "NBASystem\\Scripts\\admin.js",
+              "ViewState": "AgIAAAAAAAAAAAAAAAAAABUAAAAmAAAAAAAAAA==",
+              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.001646|",
+              "WhenOpened": "2026-12-16T01:24:56.178Z",
               "OwnerCaption": "%2"
             },
             {
               "$type": "Document",
-              "DocumentIndex": 2,
-              "Title": "Site.Master",
-              "DocumentMoniker": "D:\\visual studio project\\NBASystem\\NBASystem\\Site.Master",
-              "RelativeDocumentMoniker": "NBASystem\\Site.Master",
-              "ToolTip": "D:\\visual studio project\\NBASystem\\NBASystem\\Site.Master",
-              "RelativeToolTip": "NBASystem\\Site.Master",
-              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000195|",
-              "WhenOpened": "2026-12-14T09:00:36.78Z",
-              "EditorCaption": "",
-              "OwnerCaption": "%2"
-            },
-            {
-              "$type": "Document",
-              "DocumentIndex": 0,
-              "Title": "Login.aspx",
-              "DocumentMoniker": "D:\\visual studio project\\NBASystem\\NBASystem\\Login.aspx",
-              "RelativeDocumentMoniker": "NBASystem\\Login.aspx",
-              "ToolTip": "D:\\visual studio project\\NBASystem\\NBASystem\\Login.aspx",
-              "RelativeToolTip": "NBASystem\\Login.aspx",
-              "LogicalView": "7651a703-06e5-11d1-8ebd-00a0c90f26ea",
-              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000195|",
-              "WhenOpened": "2026-12-16T00:35:25.499Z",
-              "EditorCaption": "",
-              "OwnerCaption": "%2"
-            },
-            {
-              "$type": "Document",
-              "DocumentIndex": 1,
-              "Title": "Login.aspx.cs",
-              "DocumentMoniker": "D:\\visual studio project\\NBASystem\\NBASystem\\Login.aspx.cs",
-              "RelativeDocumentMoniker": "NBASystem\\Login.aspx.cs",
-              "ToolTip": "D:\\visual studio project\\NBASystem\\NBASystem\\Login.aspx.cs",
-              "RelativeToolTip": "NBASystem\\Login.aspx.cs",
-              "ViewState": "AgIAAAEAAAAAAAAAAAAcwA8AAAAUAAAAAAAAAA==",
-              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000738|",
-              "WhenOpened": "2026-12-14T09:03:14.045Z",
-              "OwnerCaption": "%2"
-            },
-            {
-              "$type": "Document",
-              "DocumentIndex": 8,
-              "Title": "AdminController.cs",
-              "DocumentMoniker": "D:\\visual studio project\\NBASystem\\NBASystem\\Controllers\\AdminController.cs",
-              "RelativeDocumentMoniker": "NBASystem\\Controllers\\AdminController.cs",
-              "ToolTip": "D:\\visual studio project\\NBASystem\\NBASystem\\Controllers\\AdminController.cs",
-              "RelativeToolTip": "NBASystem\\Controllers\\AdminController.cs",
-              "ViewState": "AgIAAHQAAAAAAAAAAADgv4YAAAAVAAAAAAAAAA==",
-              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000738|",
-              "WhenOpened": "2026-12-15T02:10:07.654Z",
-              "OwnerCaption": "%2"
-            },
-            {
-              "$type": "Document",
-              "DocumentIndex": 13,
-              "Title": "TeamService.cs",
-              "DocumentMoniker": "D:\\visual studio project\\NBASystem\\NBASystem\\Business\\TeamService.cs",
-              "RelativeDocumentMoniker": "NBASystem\\Business\\TeamService.cs",
-              "ToolTip": "D:\\visual studio project\\NBASystem\\NBASystem\\Business\\TeamService.cs",
-              "RelativeToolTip": "NBASystem\\Business\\TeamService.cs",
-              "ViewState": "AgIAAC4AAAAAAAAAAAAmwEAAAAAOAAAAAAAAAA==",
-              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000738|",
-              "WhenOpened": "2026-12-15T03:13:19.073Z",
-              "OwnerCaption": "%2"
-            },
-            {
-              "$type": "Document",
-              "DocumentIndex": 9,
-              "Title": "PlayerService.cs",
-              "DocumentMoniker": "D:\\visual studio project\\NBASystem\\NBASystem\\Business\\PlayerService.cs",
-              "RelativeDocumentMoniker": "NBASystem\\Business\\PlayerService.cs",
-              "ToolTip": "D:\\visual studio project\\NBASystem\\NBASystem\\Business\\PlayerService.cs",
-              "RelativeToolTip": "NBASystem\\Business\\PlayerService.cs",
-              "ViewState": "AgIAAGAAAAAAAAAAAADgv14AAAAdAAAAAAAAAA==",
-              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000738|",
-              "WhenOpened": "2026-12-15T03:09:34.885Z",
-              "OwnerCaption": "%2"
-            },
-            {
-              "$type": "Document",
-              "DocumentIndex": 10,
+              "DocumentIndex": 21,
               "Title": "Models.cs",
               "DocumentMoniker": "D:\\visual studio project\\NBASystem\\NBASystem\\Business\\Models.cs",
               "RelativeDocumentMoniker": "NBASystem\\Business\\Models.cs",
@@ -412,20 +579,7 @@
             },
             {
               "$type": "Document",
-              "DocumentIndex": 11,
-              "Title": "DbHelper.cs",
-              "DocumentMoniker": "D:\\visual studio project\\NBASystem\\NBASystem\\Business\\DbHelper.cs",
-              "RelativeDocumentMoniker": "NBASystem\\Business\\DbHelper.cs",
-              "ToolTip": "D:\\visual studio project\\NBASystem\\NBASystem\\Business\\DbHelper.cs",
-              "RelativeToolTip": "NBASystem\\Business\\DbHelper.cs",
-              "ViewState": "AgIAAC0AAAAAAAAAAAAkwD4AAAAQAAAAAAAAAA==",
-              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000738|",
-              "WhenOpened": "2026-12-14T08:57:35.35Z",
-              "OwnerCaption": "%2"
-            },
-            {
-              "$type": "Document",
-              "DocumentIndex": 12,
+              "DocumentIndex": 22,
               "Title": "AuthService.cs",
               "DocumentMoniker": "D:\\visual studio project\\NBASystem\\NBASystem\\Business\\AuthService.cs",
               "RelativeDocumentMoniker": "NBASystem\\Business\\AuthService.cs",
@@ -438,7 +592,7 @@
             },
             {
               "$type": "Document",
-              "DocumentIndex": 16,
+              "DocumentIndex": 23,
               "Title": "List.cshtml",
               "DocumentMoniker": "D:\\visual studio project\\NBASystem\\NBASystem\\Views\\Player\\List.cshtml",
               "RelativeDocumentMoniker": "NBASystem\\Views\\Player\\List.cshtml",
@@ -451,20 +605,7 @@
             },
             {
               "$type": "Document",
-              "DocumentIndex": 15,
-              "Title": "PlayerController.cs",
-              "DocumentMoniker": "D:\\visual studio project\\NBASystem\\NBASystem\\Controllers\\PlayerController.cs",
-              "RelativeDocumentMoniker": "NBASystem\\Controllers\\PlayerController.cs",
-              "ToolTip": "D:\\visual studio project\\NBASystem\\NBASystem\\Controllers\\PlayerController.cs",
-              "RelativeToolTip": "NBASystem\\Controllers\\PlayerController.cs",
-              "ViewState": "AgIAAAYAAAAAAAAAAAAAAB8AAAAeAAAAAAAAAA==",
-              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000738|",
-              "WhenOpened": "2026-12-15T03:58:40.683Z",
-              "OwnerCaption": "%2"
-            },
-            {
-              "$type": "Document",
-              "DocumentIndex": 17,
+              "DocumentIndex": 24,
               "Title": "Details.cshtml",
               "DocumentMoniker": "D:\\visual studio project\\NBASystem\\NBASystem\\Views\\Team\\Details.cshtml",
               "RelativeDocumentMoniker": "NBASystem\\Views\\Team\\Details.cshtml",
@@ -477,46 +618,7 @@
             },
             {
               "$type": "Document",
-              "DocumentIndex": 14,
-              "Title": "TeamController.cs",
-              "DocumentMoniker": "D:\\visual studio project\\NBASystem\\NBASystem\\Controllers\\TeamController.cs",
-              "RelativeDocumentMoniker": "NBASystem\\Controllers\\TeamController.cs",
-              "ToolTip": "D:\\visual studio project\\NBASystem\\NBASystem\\Controllers\\TeamController.cs*",
-              "RelativeToolTip": "NBASystem\\Controllers\\TeamController.cs*",
-              "ViewState": "AgIAAAkAAAAAAAAAAAAAACEAAAAMAAAAAAAAAA==",
-              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000738|",
-              "WhenOpened": "2026-12-15T03:58:22.374Z",
-              "OwnerCaption": "%2"
-            },
-            {
-              "$type": "Document",
-              "DocumentIndex": 19,
-              "Title": "AdminOnlyAttribute.cs",
-              "DocumentMoniker": "D:\\visual studio project\\NBASystem\\NBASystem\\Controllers\\AdminOnlyAttribute.cs",
-              "RelativeDocumentMoniker": "NBASystem\\Controllers\\AdminOnlyAttribute.cs",
-              "ToolTip": "D:\\visual studio project\\NBASystem\\NBASystem\\Controllers\\AdminOnlyAttribute.cs",
-              "RelativeToolTip": "NBASystem\\Controllers\\AdminOnlyAttribute.cs",
-              "ViewState": "AgIAAAAAAAAAAAAAAAAAABMAAAAFAAAAAAAAAA==",
-              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000738|",
-              "WhenOpened": "2026-12-15T06:31:48.544Z",
-              "OwnerCaption": "%2"
-            },
-            {
-              "$type": "Document",
-              "DocumentIndex": 20,
-              "Title": "RoleAuthorizeAttribute.cs",
-              "DocumentMoniker": "D:\\visual studio project\\NBASystem\\NBASystem\\Controllers\\RoleAuthorizeAttribute.cs",
-              "RelativeDocumentMoniker": "NBASystem\\Controllers\\RoleAuthorizeAttribute.cs",
-              "ToolTip": "D:\\visual studio project\\NBASystem\\NBASystem\\Controllers\\RoleAuthorizeAttribute.cs",
-              "RelativeToolTip": "NBASystem\\Controllers\\RoleAuthorizeAttribute.cs",
-              "ViewState": "AgIAAAAAAAAAAAAAAAAAAA8AAAAAAAAAAAAAAA==",
-              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000738|",
-              "WhenOpened": "2026-12-17T00:48:30.233Z",
-              "OwnerCaption": "%2"
-            },
-            {
-              "$type": "Document",
-              "DocumentIndex": 21,
+              "DocumentIndex": 26,
               "Title": "WebUserControl.ascx.cs",
               "DocumentMoniker": "D:\\visual studio project\\NBASystem\\NBASystem\\UserControl\\WebUserControl.ascx.cs",
               "RelativeDocumentMoniker": "NBASystem\\UserControl\\WebUserControl.ascx.cs",
@@ -529,33 +631,7 @@
             },
             {
               "$type": "Document",
-              "DocumentIndex": 23,
-              "Title": "BaseController.cs",
-              "DocumentMoniker": "D:\\visual studio project\\NBASystem\\NBASystem\\Controllers\\BaseController.cs",
-              "RelativeDocumentMoniker": "NBASystem\\Controllers\\BaseController.cs",
-              "ToolTip": "D:\\visual studio project\\NBASystem\\NBASystem\\Controllers\\BaseController.cs",
-              "RelativeToolTip": "NBASystem\\Controllers\\BaseController.cs",
-              "ViewState": "AgIAAAAAAAAAAAAAAAAAAAgAAAAwAAAAAAAAAA==",
-              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000738|",
-              "WhenOpened": "2026-12-15T01:35:40.889Z",
-              "OwnerCaption": "%2"
-            },
-            {
-              "$type": "Document",
-              "DocumentIndex": 24,
-              "Title": "HomeController.cs",
-              "DocumentMoniker": "D:\\visual studio project\\NBASystem\\NBASystem\\Controllers\\HomeController.cs",
-              "RelativeDocumentMoniker": "NBASystem\\Controllers\\HomeController.cs",
-              "ToolTip": "D:\\visual studio project\\NBASystem\\NBASystem\\Controllers\\HomeController.cs",
-              "RelativeToolTip": "NBASystem\\Controllers\\HomeController.cs",
-              "ViewState": "AgIAAAAAAAAAAAAAAAAAABIAAABRAAAAAAAAAA==",
-              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000738|",
-              "WhenOpened": "2026-12-15T02:05:13.827Z",
-              "OwnerCaption": "%2"
-            },
-            {
-              "$type": "Document",
-              "DocumentIndex": 22,
+              "DocumentIndex": 27,
               "Title": "WebUserControl.ascx",
               "DocumentMoniker": "D:\\visual studio project\\NBASystem\\NBASystem\\UserControl\\WebUserControl.ascx",
               "RelativeDocumentMoniker": "NBASystem\\UserControl\\WebUserControl.ascx",
@@ -577,79 +653,6 @@
               "ViewState": "AgIAAAAAAAAAAAAAAAAAAAoAAAAmAAAAAAAAAA==",
               "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000738|",
               "WhenOpened": "2026-12-15T02:11:35.902Z",
-              "OwnerCaption": "%2"
-            },
-            {
-              "$type": "Document",
-              "DocumentIndex": 51,
-              "Title": "Models.cs",
-              "DocumentMoniker": "D:\\visual studio project\\NBASystem\\NBASystem\\App_Code\\Models.cs",
-              "RelativeDocumentMoniker": "NBASystem\\App_Code\\Models.cs",
-              "ToolTip": "D:\\visual studio project\\NBASystem\\NBASystem\\App_Code\\Models.cs",
-              "RelativeToolTip": "NBASystem\\App_Code\\Models.cs",
-              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000738|",
-              "WhenOpened": "2026-12-14T08:58:01.312Z",
-              "OwnerCaption": "%3"
-            },
-            {
-              "$type": "Document",
-              "DocumentIndex": 52,
-              "Title": "Details.cshtml",
-              "DocumentMoniker": "C:\\Users\\\u8D56\u6C38\u948A\\AppData\\Local\\Temp\\CopilotBaseline\\Deleted\\869904824\\Details.cshtml",
-              "ToolTip": "C:\\Users\\\u8D56\u6C38\u948A\\AppData\\Local\\Temp\\CopilotBaseline\\Deleted\\869904824\\Details.cshtml",
-              "ViewState": "AgIAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAA==",
-              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000759|",
-              "WhenOpened": "2026-12-15T06:35:18.517Z",
-              "OwnerCaption": "%3"
-            },
-            {
-              "$type": "Document",
-              "DocumentIndex": 53,
-              "Title": "App.config",
-              "DocumentMoniker": "C:\\Users\\\u8D56\u6C38\u948A\\AppData\\Local\\Temp\\CopilotBaseline\\Deleted\\1200653160\\App.config",
-              "ToolTip": "C:\\Users\\\u8D56\u6C38\u948A\\AppData\\Local\\Temp\\CopilotBaseline\\Deleted\\1200653160\\App.config",
-              "ViewState": "AgIAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAA==",
-              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000601|",
-              "WhenOpened": "2026-12-17T07:15:00.703Z",
-              "OwnerCaption": "%3"
-            },
-            {
-              "$type": "Document",
-              "DocumentIndex": 27,
-              "Title": "UploadHelper.cs",
-              "DocumentMoniker": "D:\\visual studio project\\NBASystem\\NBASystem\\Business\\UploadHelper.cs",
-              "RelativeDocumentMoniker": "NBASystem\\Business\\UploadHelper.cs",
-              "ToolTip": "D:\\visual studio project\\NBASystem\\NBASystem\\Business\\UploadHelper.cs",
-              "RelativeToolTip": "NBASystem\\Business\\UploadHelper.cs",
-              "ViewState": "AgIAADQAAAAAAAAAAAAUwFkAAAAAAAAAAAAAAA==",
-              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000738|",
-              "WhenOpened": "2026-12-16T10:00:41.452Z",
-              "OwnerCaption": "%2"
-            },
-            {
-              "$type": "Document",
-              "DocumentIndex": 26,
-              "Title": "UserService.cs",
-              "DocumentMoniker": "D:\\visual studio project\\NBASystem\\NBASystem\\Business\\UserService.cs",
-              "RelativeDocumentMoniker": "NBASystem\\Business\\UserService.cs",
-              "ToolTip": "D:\\visual studio project\\NBASystem\\NBASystem\\Business\\UserService.cs",
-              "RelativeToolTip": "NBASystem\\Business\\UserService.cs",
-              "ViewState": "AgIAAAAAAAAAAAAAAAAAABUAAAANAAAAAAAAAA==",
-              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000738|",
-              "WhenOpened": "2026-12-15T03:46:43.271Z",
-              "OwnerCaption": "%2"
-            },
-            {
-              "$type": "Document",
-              "DocumentIndex": 25,
-              "Title": "Program.cs",
-              "DocumentMoniker": "D:\\visual studio project\\NBASystem\\NBASystem.TestConsole\\Program.cs",
-              "RelativeDocumentMoniker": "NBASystem.TestConsole\\Program.cs",
-              "ToolTip": "D:\\visual studio project\\NBASystem\\NBASystem.TestConsole\\Program.cs",
-              "RelativeToolTip": "NBASystem.TestConsole\\Program.cs",
-              "ViewState": "AgIAAA8AAAAAAAAAAAAAAB8AAAAnAAAAAAAAAA==",
-              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000738|",
-              "WhenOpened": "2026-12-16T07:53:38.856Z",
               "OwnerCaption": "%2"
             },
             {
