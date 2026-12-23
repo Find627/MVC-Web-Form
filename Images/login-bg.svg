@@ -1,0 +1,162 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1600 1000" preserveAspectRatio="xMidYMid slice" role="img" aria-label="暮色森林与湖泊">
+  <defs>
+    <linearGradient id="sky" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0" stop-color="#082838"/>
+      <stop offset="0.22" stop-color="#104457"/>
+      <stop offset="0.42" stop-color="#206a76"/>
+      <stop offset="0.56" stop-color="#5f9a93"/>
+      <stop offset="0.65" stop-color="#d99a7f"/>
+      <stop offset="0.72" stop-color="#f7c6a0"/>
+      <stop offset="0.80" stop-color="#f3b28a"/>
+    </linearGradient>
+    <radialGradient id="glow" cx="0.5" cy="0.68" r="0.62">
+      <stop offset="0" stop-color="#ffe1b8" stop-opacity="0.95"/>
+      <stop offset="0.28" stop-color="#f7b489" stop-opacity="0.6"/>
+      <stop offset="0.62" stop-color="#e8947c" stop-opacity="0.18"/>
+      <stop offset="1" stop-color="#e8947c" stop-opacity="0"/>
+    </radialGradient>
+    <linearGradient id="lake" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0" stop-color="#f0b791"/>
+      <stop offset="0.12" stop-color="#c19888"/>
+      <stop offset="0.32" stop-color="#6b7f86"/>
+      <stop offset="0.58" stop-color="#2b6373"/>
+      <stop offset="1" stop-color="#0c2f40"/>
+    </linearGradient>
+    <linearGradient id="vignette" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0" stop-color="#02131d" stop-opacity="0.42"/>
+      <stop offset="0.45" stop-color="#02131d" stop-opacity="0"/>
+      <stop offset="1" stop-color="#02131d" stop-opacity="0.5"/>
+    </linearGradient>
+    <!-- 一棵松树：底部在原点，向上生长 -->
+    <g id="pine">
+      <path d="M0 -112 L-26 -42 L-9 -44 L-33 -3 L-8 -7 L-10 12 L10 12 L8 -7 L33 -3 L9 -44 L26 -42 Z"/>
+    </g>
+  </defs>
+
+  <!-- 天空 -->
+  <rect width="1600" height="1000" fill="url(#sky)"/>
+  <rect width="1600" height="1000" fill="url(#glow)"/>
+
+  <!-- 星星 -->
+  <g fill="#e6f7ff">
+    <circle cx="90" cy="70" r="1.8" opacity="0.65"/>
+    <circle cx="210" cy="150" r="1.4" opacity="0.5"/>
+    <circle cx="330" cy="60" r="2" opacity="0.55"/>
+    <circle cx="470" cy="190" r="1.5" opacity="0.45"/>
+    <circle cx="610" cy="90" r="1.8" opacity="0.55"/>
+    <circle cx="760" cy="40" r="1.6" opacity="0.5"/>
+    <circle cx="900" cy="140" r="1.4" opacity="0.45"/>
+    <circle cx="1040" cy="70" r="2" opacity="0.55"/>
+    <circle cx="1180" cy="170" r="1.5" opacity="0.5"/>
+    <circle cx="1330" cy="80" r="1.8" opacity="0.55"/>
+    <circle cx="1480" cy="140" r="1.5" opacity="0.45"/>
+    <circle cx="1550" cy="50" r="1.6" opacity="0.5"/>
+    <circle cx="150" cy="260" r="1.3" opacity="0.35"/>
+    <circle cx="410" cy="300" r="1.3" opacity="0.3"/>
+    <circle cx="700" cy="250" r="1.4" opacity="0.35"/>
+    <circle cx="1010" cy="300" r="1.3" opacity="0.3"/>
+    <circle cx="1290" cy="260" r="1.4" opacity="0.35"/>
+  </g>
+
+  <!-- 淡云 -->
+  <g fill="#c7ecf0" opacity="0.09">
+    <ellipse cx="300" cy="370" rx="230" ry="22"/>
+    <ellipse cx="1180" cy="330" rx="260" ry="20"/>
+    <ellipse cx="820" cy="430" rx="300" ry="18"/>
+    <ellipse cx="140" cy="470" rx="200" ry="16"/>
+  </g>
+
+  <!-- 远山 -->
+  <path d="M0 690 L130 580 L245 615 L360 500 L485 618 L600 548 L730 630 L860 560 L1000 640 L1125 525 L1250 612 L1365 548 L1500 622 L1600 575 L1600 790 L0 790 Z"
+        fill="#1a4a5b" opacity="0.62"/>
+  <path d="M0 735 L120 668 L235 705 L345 635 L470 715 L595 655 L725 722 L855 672 L985 732 L1115 655 L1245 722 L1375 665 L1500 735 L1600 695 L1600 800 L0 800 Z"
+        fill="#13394a" opacity="0.85"/>
+
+  <!-- 湖面 -->
+  <rect x="0" y="742" width="1600" height="258" fill="url(#lake)"/>
+
+  <!-- 远岸松林 -->
+  <g fill="#123a4b" opacity="0.95">
+    <use href="#pine" transform="translate(20 752) scale(0.55)"/>
+    <use href="#pine" transform="translate(78 756) scale(0.62)"/>
+    <use href="#pine" transform="translate(150 750) scale(0.58)"/>
+    <use href="#pine" transform="translate(212 756) scale(0.66)"/>
+    <use href="#pine" transform="translate(286 750) scale(0.56)"/>
+    <use href="#pine" transform="translate(356 756) scale(0.64)"/>
+    <use href="#pine" transform="translate(430 750) scale(0.58)"/>
+    <use href="#pine" transform="translate(502 756) scale(0.7)"/>
+    <use href="#pine" transform="translate(578 752) scale(0.6)"/>
+    <use href="#pine" transform="translate(660 756) scale(0.66)"/>
+    <use href="#pine" transform="translate(748 750) scale(0.58)"/>
+    <use href="#pine" transform="translate(830 756) scale(0.64)"/>
+    <use href="#pine" transform="translate(910 752) scale(0.6)"/>
+    <use href="#pine" transform="translate(992 756) scale(0.68)"/>
+    <use href="#pine" transform="translate(1072 750) scale(0.58)"/>
+    <use href="#pine" transform="translate(1150 756) scale(0.64)"/>
+    <use href="#pine" transform="translate(1230 750) scale(0.6)"/>
+    <use href="#pine" transform="translate(1302 756) scale(0.66)"/>
+    <use href="#pine" transform="translate(1378 750) scale(0.58)"/>
+    <use href="#pine" transform="translate(1450 756) scale(0.64)"/>
+    <use href="#pine" transform="translate(1522 750) scale(0.6)"/>
+    <use href="#pine" transform="translate(1584 756) scale(0.66)"/>
+  </g>
+
+  <!-- 湖面暖色倒影 -->
+  <g fill="#ffd3a6">
+    <ellipse cx="800" cy="782" rx="300" ry="7" opacity="0.35"/>
+    <ellipse cx="800" cy="808" rx="230" ry="5" opacity="0.3"/>
+    <ellipse cx="800" cy="836" rx="180" ry="4" opacity="0.22"/>
+    <ellipse cx="800" cy="862" rx="140" ry="3.5" opacity="0.18"/>
+    <ellipse cx="800" cy="890" rx="100" ry="3" opacity="0.14"/>
+  </g>
+
+  <!-- 湖面细波纹 -->
+  <g stroke="#cfe6e8" stroke-width="1.4" opacity="0.18" fill="none">
+    <path d="M560 820 q40 -6 80 0 t80 0"/>
+    <path d="M880 856 q40 -6 80 0 t80 0"/>
+    <path d="M660 906 q50 -7 100 0 t100 0"/>
+    <path d="M520 946 q60 -8 120 0 t120 0"/>
+    <path d="M940 958 q50 -7 100 0 t100 0"/>
+  </g>
+
+  <!-- 左侧近景松林 -->
+  <g fill="#0e3042">
+    <use href="#pine" transform="translate(8 806) scale(1.0)"/>
+    <use href="#pine" transform="translate(62 830) scale(1.24)"/>
+    <use href="#pine" transform="translate(128 812) scale(1.06)"/>
+    <use href="#pine" transform="translate(198 846) scale(1.32)"/>
+    <use href="#pine" transform="translate(272 818) scale(1.14)"/>
+    <use href="#pine" transform="translate(346 852) scale(1.36)"/>
+    <use href="#pine" transform="translate(422 826) scale(1.12)"/>
+    <use href="#pine" transform="translate(498 858) scale(1.2)"/>
+  </g>
+  <!-- 右侧近景松林 -->
+  <g fill="#0e3042">
+    <use href="#pine" transform="translate(1062 858) scale(1.2)"/>
+    <use href="#pine" transform="translate(1140 826) scale(1.12)"/>
+    <use href="#pine" transform="translate(1218 852) scale(1.32)"/>
+    <use href="#pine" transform="translate(1292 818) scale(1.14)"/>
+    <use href="#pine" transform="translate(1362 846) scale(1.28)"/>
+    <use href="#pine" transform="translate(1432 812) scale(1.08)"/>
+    <use href="#pine" transform="translate(1500 832) scale(1.24)"/>
+    <use href="#pine" transform="translate(1572 806) scale(1.08)"/>
+  </g>
+
+  <!-- 最前景大树，形成画框 -->
+  <g fill="#08202f">
+    <use href="#pine" transform="translate(18 990) scale(2.05)"/>
+    <use href="#pine" transform="translate(118 1000) scale(1.7)"/>
+    <use href="#pine" transform="translate(212 1006) scale(1.35)"/>
+    <use href="#pine" transform="translate(1408 1006) scale(1.35)"/>
+    <use href="#pine" transform="translate(1498 1000) scale(1.7)"/>
+    <use href="#pine" transform="translate(1588 992) scale(2.05)"/>
+  </g>
+
+  <!-- 前景岸线 -->
+  <path d="M0 960 C 220 930 420 962 600 978 C 760 992 900 994 1080 976 C 1240 960 1420 932 1600 956 L1600 1000 L0 1000 Z"
+        fill="#071b27"/>
+
+  <!-- 四角压暗 -->
+  <rect width="1600" height="1000" fill="url(#vignette)"/>
+</svg>

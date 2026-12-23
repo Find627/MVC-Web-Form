@@ -1,0 +1,119 @@
+﻿@* 球员管理：列表 + 弹出式新增/修改窗口，头像通过上传图片设置 *@
+@{
+    Layout = "~/Views/Shared/_AdminLayout.cshtml";
+    ViewBag.Title = "球员管理";
+    var teams = (List<NBA_System.App_Code.Team>)ViewBag.Teams;
+}
+<div class="page-head">
+    <h1>球员管理</h1>
+    <button type="button" class="btn-primary" data-modal-open="#playerModal" data-mode="add">＋ 添加球员</button>
+</div>
+
+@if (TempData["Error"] != null)
+{
+    <p class="error">@TempData["Error"]</p>
+}
+@if (TempData["Message"] != null)
+{
+    <p class="ok">@TempData["Message"]</p>
+}
+
+<div id="listArea">
+    <table class="table">
+        <thead>
+            <tr><th>头像</th><th>名字</th><th>球衣号</th><th>球队</th><th>操作</th></tr>
+        </thead>
+        <tbody>
+            @foreach (var p in (List<NBA_System.App_Code.Player>)ViewBag.List)
+            {
+                <tr>
+                    <td>
+                        @if (!string.IsNullOrEmpty(p.Avatar))
+                        {
+                            <img class="thumb" src="@Url.Content(p.Avatar)" alt="@p.Name 的头像" />
+                        }
+                        else
+                        {
+                            <span class="thumb thumb-empty">@(string.IsNullOrEmpty(p.Name) ? "?" : p.Name.Substring(0, 1))</span>
+                        }
+                    </td>
+                    <td>@p.Name</td>
+                    <td>@p.JerseyNumber</td>
+                    <td>@p.TeamName</td>
+                    <td class="ops">
+                        <button type="button" class="link-btn" data-edit data-modal-open="#playerModal"
+                                data-json="@Json.Encode(new { Id = p.Id, Name = p.Name, JerseyNumber = p.JerseyNumber, Height = p.Height, Weight = p.Weight, Age = p.Age, Avatar = p.Avatar, TeamId = p.TeamId })">修改</button>
+                        <button type="button" class="link-btn danger" data-delete
+                                data-url="@Url.Action("PlayerDelete", "Admin", new { id = p.Id })"
+                                data-kind="球员" data-name="@p.Name" data-refresh="#listArea">删除</button>
+                    </td>
+                </tr>
+            }
+        </tbody>
+    </table>
+</div>
+
+@* ---- 新增/修改弹窗 ---- *@
+<div class="modal" id="playerModal" data-add-title="添加球员" data-edit-title="修改球员" aria-hidden="true">
+    <div class="modal-backdrop" data-close-modal></div>
+    <div class="modal-dialog" role="dialog" aria-modal="true" aria-labelledby="playerModalTitle">
+        <div class="modal-head">
+            <h2 id="playerModalTitle" data-modal-title>添加球员</h2>
+            <button type="button" class="modal-close" data-close-modal aria-label="关闭">×</button>
+        </div>
+        <form class="modal-form" action="@Url.Action("PlayerSave", "Admin")" method="post"
+              enctype="multipart/form-data" data-ajax-form data-refresh="#listArea" data-image-field="Avatar">
+            <input type="hidden" name="Id" value="0" />
+            <div class="form-row">
+                <label>名字</label>
+                <input type="text" name="Name" maxlength="50" placeholder="球员姓名（必填）" required />
+            </div>
+            <div class="form-row">
+                <label>球衣号</label>
+                <input type="number" name="JerseyNumber" min="0" step="1" placeholder="如：23" required />
+            </div>
+            <div class="form-row">
+                <label>身高(cm)</label>
+                <input type="number" name="Height" min="0" step="0.1" placeholder="如：198" required />
+            </div>
+            <div class="form-row">
+                <label>体重(kg)</label>
+                <input type="number" name="Weight" min="0" step="0.1" placeholder="如：95" required />
+            </div>
+            <div class="form-row">
+                <label>年龄</label>
+                <input type="number" name="Age" min="0" step="1" placeholder="如：25" required />
+            </div>
+            <div class="form-row form-row-top">
+                <label>头像</label>
+                <div class="upload-field">
+                    <div class="upload-preview-wrap">
+                        <img class="upload-preview" data-preview alt="" />
+                        <span class="upload-empty" data-preview-empty>暂无头像</span>
+                    </div>
+                    <div class="upload-controls">
+                        <input type="file" name="AvatarFile" accept="image/png,image/jpeg,image/gif,image/webp" data-file-input />
+                        <small class="hint">支持 jpg / jpeg / png / gif / webp，不超过 4MB；不选择则保留原头像。</small>
+                    </div>
+                </div>
+            </div>
+            <div class="form-row">
+                <label>所在球队</label>
+                @* 下拉框：选项来自 TeamService.GetAll()；0 表示暂无球队（入库为 NULL） *@
+                <select name="TeamId">
+                    <option value="0">-- 无 --</option>
+                    @foreach (var t in teams)
+                    {
+                        <option value="@t.Id">@t.TeamName</option>
+                    }
+                </select>
+            </div>
+            <input type="hidden" name="Avatar" />
+            <p class="form-msg error" data-form-msg></p>
+            <div class="modal-actions">
+                <button type="button" class="btn-ghost" data-close-modal>取消</button>
+                <button type="submit" class="btn-primary">保存</button>
+            </div>
+        </form>
+    </div>
+</div>

@@ -1,0 +1,32 @@
+﻿
+@model IEnumerable<NBA_System.App_Code.Player>
+@{
+    Layout = "~/Views/Shared/_FrontLayout.cshtml";
+    ViewBag.Title = "球员列表";
+}
+@* 返回按钮：放在标题左上方；Razor 链接必须用 @Url.Action() 生成，不能手写 url.action 字符串 *@
+<a class="btn" href="@Url.Action("Index", "Home")">← 返回</a>
+<h1>球员列表</h1>
+
+
+@* 卡片网格：每人显示头像 + 球衣号 + 姓名 + 所属球队，点姓名进详情 *@
+<div class="grid">
+    @foreach (var player in Model)
+    {
+        <div class="tile player-tile">
+            @if (string.IsNullOrEmpty(player.Avatar))
+            {
+                <div class="avatar default">@(player.Name.Length > 0 ? player.Name.Substring(0, 1) : "?")</div>
+            }
+            else
+            {
+                @* Url.Content 把 ~/ 虚拟路径转成浏览器可访问的路径 *@
+                <img class="avatar" src="@Url.Content(player.Avatar)" alt="@player.Name" />
+            }
+            <span>#@player.JerseyNumber</span>
+            @* 点击姓名进入详情页 *@
+            <a href="@Url.Action("Details", "Player", new { id = player.Id })">@player.Name</a>
+            <span>@player.TeamName</span>
+        </div>
+    }
+</div>

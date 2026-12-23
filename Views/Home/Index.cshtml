@@ -1,0 +1,21 @@
+﻿@* 强类型视图：模型为 HomeVm *@
+@model NBASystem.Models.HomeVm
+@{
+    Layout = "~/Views/Shared/_FrontLayout.cshtml";
+    ViewBag.Title = "个人中心";
+}
+@* 欢迎横幅：显示昵称，空值回退到用户名 *@
+<div class="hero">
+    <h1>欢迎回来</h1>
+    <p>这是你的前台个人中心</p>
+</div>
+
+@* 功能入口：球队/球员列表（顶栏不再重复放置这两个入口） *@
+<div class="grid">
+    <a class="tile" href="@Url.Action("List", "Team")">
+        <strong>球队列表</strong>
+    </a>
+    <a class="tile" href="@Url.Action("List", "Player")">
+        <strong>球员列表</strong>
+    </a>
+</div>

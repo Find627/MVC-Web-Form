@@ -1,0 +1,349 @@
+﻿/* 通用盒模型：元素宽高包含内边距和边框，便于布局计算 */
+* {
+    box-sizing: border-box;
+}
+
+/* 页面主体：中文字体优先、浅灰背景、去掉浏览器默认外边距 */
+body {
+    font-family: "Microsoft YaHei", Arial, sans-serif;
+    background: #f5f7fa;
+    margin: 0;
+}
+
+/* 页头区域：深蓝背景、白字、上下 14px 左右 30px 内边距 */
+.header {
+    background: #2c3e50;
+    color: #fff;
+    padding: 14px 30px;
+}
+    /* 页头标题：去掉默认外边距、字号 22px、行内块显示 */
+    .header h1 {
+        margin: 0;
+        font-size: 22px;
+        display: inline-block;
+    }
+    /* 导航区：右浮动、顶部 6px 外边距 */
+    .header nav {
+        float: right;
+        margin-top: 6px;
+    }
+    /* 导航链接：浅色文字、去掉下划线、左侧间距 12px */
+    .header a {
+        color: #ecf0f1;
+        text-decoration: none;
+        margin-left: 12px;
+    }
+
+/* 内容容器：最大宽 420px、水平居中、白底、内边距 28px、圆角与阴影 */
+.container {
+    max-width: 420px;
+    margin: 40px auto;
+    background: #fff;
+    padding: 28px;
+    border-radius: 8px;
+    box-shadow: 0 2px 10px rgba(0,0,0,.08);
+}
+/* 卡片标题：去掉顶部外边距、文字居中 */
+.card h2 {
+    margin-top: 0;
+    text-align: center;
+}
+
+/* 身份选择区：内容居中、底部 16px 外边距 */
+.role {
+    text-align: center;
+    margin-bottom: 16px;
+}
+    /* 身份单选按钮的标签：左右 10px 外边距、字号 14px */
+    .role label {
+        margin: 0 10px;
+        font-size: 14px;
+    }
+
+/* 表单字段容器：底部 14px 外边距，用于分隔各个输入项 */
+.field {
+    margin-bottom: 14px;
+}
+    /* 字段标签：块级显示独占一行、底部 5px 外边距、深灰字 */
+    .field label {
+        display: block;
+        margin-bottom: 5px;
+        font-size: 14px;
+        color: #333;
+    }
+    /* 文本/密码输入框：宽度 100%、内边距、灰色边框、圆角、字号 14px */
+    .field input[type=text], .field input[type=password] {
+        width: 100%;
+        padding: 9px 10px;
+        border: 1px solid #ccd3db;
+        border-radius: 4px;
+        font-size: 14px;
+    }
+
+/* 按钮：宽度 100%、蓝底白字、无边框、圆角、鼠标手型光标 */
+.btn {
+    width: 100%;
+    padding: 10px;
+    background: #3498db;
+    color: #fff;
+    border: 0;
+    border-radius: 4px;
+    font-size: 15px;
+    cursor: pointer;
+}
+    /* 按钮悬停：背景色加深，提供交互反馈 */
+    .btn:hover {
+        background: #2980b9;
+    }
+
+/* 错误提示：红色字体（满足"用户名或密码错误用红色字体提示"的需求） */
+.error {
+    color: #e74c3c;
+    font-size: 13px;
+    display: block;
+    margin: 8px 0;
+    text-align: center;
+    font-weight: bold;
+}
+/* 成功提示：绿色字体（注册成功时使用） */
+.ok {
+    color: #27ae60;
+    font-size: 13px;
+    display: block;
+    margin: 8px 0;
+    text-align: center;
+}
+
+/* ===== 登录页：风景背景 + 居中白色卡片 + 紫色主题 ===== */
+/* 参考设计图：上方标题、灰底输入框、显示密码勾选、紫色主按钮、描边次按钮、注册链接 */
+.login-page {
+    position: center;
+    min-height: 100vh;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    padding: 32px 20px;
+    /*background: #0b2b3c url('../Uploads/login-bg.svg') center center / cover no-repeat;*/
+}
+
+.login-card {
+    width: 100%;
+    max-width: 420px;
+    padding: 44px 48px 36px;
+    background: #fff;
+    border-radius: 0; /* 参考图：直角卡片 */
+    box-shadow: 0 18px 44px rgba(0, 0, 0, .32); /* 深色背景上让白卡更立体 */
+    animation: loginCardIn .45s ease both;
+}
+
+@keyframes loginCardIn {
+    from {
+        opacity: 0;
+        transform: translateY(14px);
+    }
+
+    to {
+        opacity: 1;
+        transform: translateY(0);
+    }
+}
+
+.login-card .login-title {
+    margin: 0 0 4px;
+    text-align: center;
+    font-size: 32px;
+    font-weight: 700;
+    color: #6a4c93;
+    font-family: "Courier New", Consolas, "Courier", monospace;
+    letter-spacing: 1.5px;
+}
+
+.login-card .login-sub {
+    margin: 0 0 26px;
+    font-size: 13px;
+    color: #9aa2ac;
+    text-align: center;
+    letter-spacing: .3px;
+}
+
+/* 身份选择：两个单选项居中排列 */
+.login-page .role {
+    display: flex;
+    justify-content: center;
+    gap: 28px;
+    margin: 0 0 22px;
+    text-align: center;
+}
+
+    .login-page .role > span {
+        display: inline-flex;
+        align-items: center;
+        gap: 5px;
+    }
+
+    .login-page .role input[type=radio] {
+        width: 14px;
+        height: 14px;
+        margin: 0;
+        accent-color: #6a3fa0;
+        cursor: pointer;
+    }
+
+    .login-page .role label {
+        margin: 0;
+        font-size: 13px;
+        color: #5b6470;
+        cursor: pointer;
+    }
+
+/* 输入项 */
+.login-page .field {
+    margin-bottom: 18px;
+}
+
+    .login-page .field > label {
+        display: block;
+        margin-bottom: 8px;
+        font-size: 13px;
+        color: #7a828d;
+        letter-spacing: .3px;
+    }
+
+    .login-page .field input[type=text],
+    .login-page .field input[type=password] {
+        width: 100%;
+        padding: 12px 14px;
+        background: #e0e0e0; /* 参考图：浅灰底输入框 */
+        border: 1px solid transparent;
+        border-radius: 4px;
+        font-size: 15px;
+        color: #2f3742;
+        outline: none;
+        transition: background .18s ease, border-color .18s ease, box-shadow .18s ease;
+    }
+
+    .login-page .field input[type=text]:focus,
+    .login-page .field input[type=password]:focus {
+        background: #fff;
+        border-color: #6a4c93;
+        box-shadow: 0 0 0 3px rgba(106, 76, 147, .14);
+    }
+
+        .login-page .field input::placeholder {
+            color: #aab1ba;
+        }
+
+/* 显示密码 */
+.login-page .show-password {
+    display: flex;
+    align-items: center;
+    justify-content: flex-end; /* 参考图：Show Password 右对齐 */
+    gap: 7px;
+    margin: 2px 0 20px;
+    font-size: 13px;
+    color: #6b7480;
+    cursor: pointer;
+    user-select: none;
+}
+
+    .login-page .show-password input[type=checkbox] {
+        width: 14px;
+        height: 14px;
+        margin: 0;
+        accent-color: #6a3fa0;
+        cursor: pointer;
+    }
+
+/* 错误提示：放在按钮上方，居中红字 */
+.login-page .login-error {
+    margin: 0 0 12px;
+}
+
+/* 紫色主按钮：参考图中占卡片内宽约 80%、居中 */
+.login-page .btn-login {
+    display: block;
+    width: 80%;
+    margin: 0 auto;
+    padding: 13px 10px;
+    background: #6a3fa0;
+    color: #fff;
+    border: 1px solid #6a3fa0;
+    border-radius: 2px;
+    font-family: inherit;
+    font-size: 14px;
+    font-weight: 700;
+    letter-spacing: 4px;
+    cursor: pointer;
+    transition: background .18s ease, box-shadow .18s ease;
+}
+
+    .login-page .btn-login:hover {
+        background: #583a86;
+        box-shadow: 0 8px 18px rgba(106, 63, 160, .28);
+    }
+
+    .login-page .btn-login:active {
+        background: #4e3173;
+    }
+
+/* 描边次按钮：与主按钮同宽、同样居中；text-align/text-decoration 供 <a> 标签复用（注册页"返回登录"） */
+.login-page .btn-clear {
+    display: block;
+    width: 80%;
+    margin: 12px auto 0;
+    padding: 12px 10px;
+    background: #fff;
+    color: #6a3fa0;
+    border: 1px solid #6a3fa0;
+    border-radius: 2px;
+    font-family: inherit;
+    font-size: 14px;
+    font-weight: 700;
+    letter-spacing: 4px;
+    text-align: center;
+    text-decoration: none;
+    cursor: pointer;
+    transition: background .18s ease;
+}
+
+    .login-page .btn-clear:hover {
+        background: #f3eef9;
+    }
+
+/* 注册入口 */
+.login-page .login-footer {
+    margin-top: 26px;
+    text-align: center;
+    font-size: 13px;
+    color: #8b929b;
+}
+
+    .login-page .login-footer span {
+        display: block;
+        margin-bottom: 6px;
+    }
+
+    .login-page .login-footer a {
+        color: #5b5fc7; /* 参考图：紫蓝色粗体注册链接 */
+        font-weight: 700;
+        text-decoration: none;
+        letter-spacing: .3px;
+    }
+
+        .login-page .login-footer a:hover {
+            text-decoration: underline;
+        }
+
+@media (max-width: 520px) {
+    .login-page {
+        padding: 20px 14px;
+    }
+
+    .login-card {
+        padding: 34px 26px 28px;
+    }
+
+        .login-card .login-title {
+            font-size: 26px;
+        }
+}

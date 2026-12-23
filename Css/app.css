@@ -1,0 +1,633 @@
+﻿/* ===== 前台 ===== */
+body.front {
+    margin: 0;
+    font-family: "Microsoft YaHei", Arial, sans-serif;
+    background: #f4f7fb;
+    color: #222;
+}
+
+.front .topbar {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    padding: 14px 28px;
+    background: #3498db;
+    color: #fff;
+}
+
+    .front .topbar .logo {
+        font-weight: 500;
+        font-size: 16px;
+    }
+
+    .front .topbar nav a {
+        color: #ecf0f1;
+        text-decoration: none;
+        margin-left: 18px;
+    }
+
+.front .wrap {
+    max-width: 860px;
+    margin: 28px auto;
+    padding: 0 16px;
+}
+
+.front .hero {
+    background: #3498db;
+    color: #fff;
+    padding: 28px;
+    border-radius: 12px;
+}
+
+    .front .hero h1 {
+        font-size: 22px;
+        font-weight: 500;
+        margin: 0 0 6px;
+    }
+
+.front .profile-card {
+    display: flex;
+    gap: 20px;
+    align-items: center;
+    background: #fff;
+    padding: 22px;
+    margin-top: 18px;
+    border-radius: 12px;
+}
+
+.front .avatar {
+    width: 72px;
+    height: 72px;
+    border-radius: 50%;
+    object-fit: cover;
+}
+
+    .front .avatar.default {
+        display: grid;
+        place-items: center;
+        background: #e8eef6;
+        color: #3498db;
+        font-size: 28px;
+    }
+
+.front dl {
+    margin: 0;
+    display: grid;
+    grid-template-columns: auto 1fr;
+    gap: 6px 14px;
+}
+
+.front dt {
+    color: #888;
+}
+
+.front .grid {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 14px;
+    margin-top: 12px;
+}
+
+.front .tile {
+    background: #fff;
+    padding: 20px;
+    border-radius: 10px;
+}
+
+    .front .tile strong {
+        display: block;
+        margin-bottom: 6px;
+    }
+
+    .front .tile span {
+        color: #888;
+        font-size: 13px;
+    }
+
+/* 前台按钮：供"返回列表"等链接复用；a 标签须显式去下划线并转 inline-block */
+.front .btn {
+    display: inline-block;
+    padding: 9px 20px;
+    background: #3498db;
+    color: #fff;
+    border: none;
+    border-radius: 8px;
+    font-size: 14px;
+    font-family: inherit;
+    text-decoration: none;
+    cursor: pointer;
+    transition: background .18s ease, box-shadow .18s ease;
+}
+
+    .front .btn:hover {
+        background: #2980b9;
+        box-shadow: 0 6px 14px rgba(52, 152, 219, .32);
+    }
+
+/* ===== 后台 ===== */
+body.admin {
+    margin: 0;
+    font-family: "Microsoft YaHei", Arial, sans-serif;
+    background: #f4f6f9;
+    color: #222;
+    display: flex;
+    min-height: 100vh;
+}
+
+.admin .sidebar {
+    width: 210px;
+    background: #1f2d3d;
+    padding: 20px 0;
+    flex-shrink: 0;
+}
+
+    .admin .sidebar .brand {
+        color: #fff;
+        font-size: 18px;
+        padding: 0 20px 18px;
+    }
+
+    .admin .sidebar a {
+        display: block;
+        color: #c8d2df;
+        text-decoration: none;
+        padding: 12px 20px;
+    }
+
+        .admin .sidebar a.active, .admin .sidebar a:hover {
+            background: #2c3e50;
+            color: #fff;
+        }
+
+.admin .content {
+    flex: 1;
+    padding: 28px 34px;
+}
+
+.admin .page-head {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+}
+
+    .admin .page-head h1 {
+        font-size: 22px;
+        font-weight: 500;
+    }
+
+.admin .stats {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 16px;
+    margin: 22px 0;
+}
+
+.admin .stat {
+    background: #fff;
+    padding: 20px;
+    border-radius: 10px;
+}
+
+    .admin .stat span {
+        display: block;
+        color: #888;
+        font-size: 13px;
+    }
+
+    .admin .stat strong {
+        display: block;
+        font-size: 28px;
+        margin-top: 8px;
+        color: #2c3e50;
+    }
+
+.admin .table {
+    width: 100%;
+    border-collapse: collapse;
+    background: #fff;
+    border-radius: 10px;
+    overflow: hidden;
+}
+
+    .admin .table th, .admin .table td {
+        padding: 12px 16px;
+        border-bottom: 1px solid #eef1f5;
+        text-align: left;
+    }
+
+    .admin .table .empty {
+        color: #aaa;
+        text-align: center;
+    }
+
+/* 球队/球员卡片：图标在上、文字居中 */
+.front .team-tile {
+    text-align: center;
+}
+
+    .front .team-tile a {
+        display: block;
+        margin: 8px 0 4px;
+        color: #2c3e50;
+        text-decoration: none;
+        font-weight: 500;
+    }
+
+    .front .team-tile span {
+        color: #888;
+        font-size: 13px;
+    }
+/* 后台表单控件 */
+.admin input, .admin textarea, .admin select {
+    display: block;
+    width: 320px;
+    max-width: 100%;
+    padding: 8px;
+    margin: 6px 0;
+    border: 1px solid #ccd3db;
+    border-radius: 6px;
+}
+
+.admin button {
+    padding: 8px 18px;
+    background: #2c3e50;
+    color: #fff;
+    border: 0;
+    border-radius: 6px;
+    cursor: pointer;
+}
+
+.admin .error {
+    color: #e74c3c;
+}
+
+/* 表单行：固定宽度标签 + 控件，逐行对齐 */
+.admin .form-row {
+    display: flex;
+    align-items: center;
+    margin: 8px 0;
+}
+
+    .admin .form-row label {
+        width: 96px;
+        flex-shrink: 0;
+        color: #555;
+    }
+
+    .admin .form-row input, .admin .form-row textarea, .admin .form-row select {
+        margin: 0;
+    }
+
+/* 表单旁的辅助链接（如"取消修改"） */
+.admin form a {
+    margin-left: 12px;
+    color: #2c3e50;
+}
+
+/* ===== 后台：列表页头部 / 按钮 ===== */
+.admin .page-head {
+    margin-bottom: 18px;
+}
+
+    .admin .page-head h1 {
+        margin: 0;
+    }
+
+.admin .ok {
+    color: #27ae60;
+    margin: 8px 0;
+}
+
+.admin .table {
+    margin-top: 8px;
+}
+
+    .admin .table th {
+        color: #667085;
+        font-size: 13px;
+        font-weight: 600;
+        background: #fafbfc;
+    }
+
+    .admin .table td {
+        vertical-align: middle;
+    }
+
+    .admin .table .ops {
+        white-space: nowrap;
+    }
+
+/* 缩略图：列表里的头像 / 队标 */
+.admin .thumb {
+    width: 44px;
+    height: 44px;
+    border-radius: 8px;
+    object-fit: cover;
+    border: 1px solid #e4e8ee;
+    background: #f4f6f9;
+    vertical-align: middle;
+}
+
+.admin .thumb-empty {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    color: #98a2b3;
+    font-size: 16px;
+    font-weight: 600;
+}
+
+/* 按钮：主按钮 / 次按钮 / 危险按钮 / 表格内文字按钮
+   放在通用 .admin button 之后覆盖，避免被它的深色背景影响 */
+.admin .btn-primary,
+.admin .btn-ghost,
+.admin .btn-danger {
+    padding: 9px 18px;
+    border-radius: 6px;
+    font-size: 14px;
+    cursor: pointer;
+    border: 1px solid transparent;
+    transition: background .15s ease, border-color .15s ease;
+}
+
+.admin .btn-primary {
+    background: #6b4a9e;
+    border-color: #6b4a9e;
+    color: #fff;
+}
+
+    .admin .btn-primary:hover {
+        background: #5a3d8a;
+        border-color: #5a3d8a;
+    }
+
+.admin .btn-ghost {
+    background: #fff;
+    border-color: #d0d5dd;
+    color: #475467;
+}
+
+    .admin .btn-ghost:hover {
+        background: #f4f6f9;
+    }
+
+.admin .btn-danger {
+    background: #e5484d;
+    border-color: #e5484d;
+    color: #fff;
+}
+
+    .admin .btn-danger:hover {
+        background: #c93a3f;
+        border-color: #c93a3f;
+    }
+
+.admin .link-btn {
+    background: transparent;
+    border: 0;
+    color: #4e6bd8;
+    padding: 2px 5px;
+    font-size: 14px;
+    cursor: pointer;
+    border-radius: 4px;
+}
+
+    .admin .link-btn:hover {
+        background: #eef2ff;
+    }
+
+    .admin .link-btn.danger {
+        color: #e5484d;
+    }
+
+        .admin .link-btn.danger:hover {
+            background: #fdecec;
+        }
+
+.admin .modal button:disabled {
+    opacity: .65;
+    cursor: not-allowed;
+}
+
+/* ===== 后台：弹窗 ===== */
+.modal {
+    position: fixed;
+    top: 0;
+    right: 0;
+    bottom: 0;
+    left: 0;
+    z-index: 1000;
+    display: none;
+    align-items: center;
+    justify-content: center;
+    padding: 20px;
+}
+
+    .modal.open {
+        display: flex;
+    }
+
+.modal-backdrop {
+    position: absolute;
+    top: 0;
+    right: 0;
+    bottom: 0;
+    left: 0;
+    background: rgba(15, 23, 35, .55);
+}
+
+.modal-dialog {
+    position: relative;
+    width: 100%;
+    max-width: 560px;
+    max-height: 90vh;
+    overflow: auto;
+    background: #fff;
+    border-radius: 10px;
+    box-shadow: 0 24px 60px rgba(0, 0, 0, .28);
+}
+
+.modal-dialog.modal-sm {
+    max-width: 430px;
+}
+
+.modal-head {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    padding: 16px 22px;
+    border-bottom: 1px solid #eef1f5;
+}
+
+    .modal-head h2 {
+        margin: 0;
+        font-size: 18px;
+        font-weight: 600;
+        color: #1f2d3d;
+    }
+
+.admin button.modal-close {
+    background: transparent;
+    border: 0;
+    padding: 0 4px;
+    font-size: 26px;
+    line-height: 1;
+    color: #98a2b3;
+    cursor: pointer;
+}
+
+    .admin button.modal-close:hover {
+        color: #475467;
+    }
+
+.modal-form,
+.modal-body {
+    padding: 18px 22px 22px;
+}
+
+    /* 弹窗内的控件铺满剩余宽度 */
+    .admin .modal .form-row input,
+    .admin .modal .form-row textarea,
+    .admin .modal .form-row select {
+        width: 100%;
+    }
+
+    .admin .modal .form-row input[type=hidden] {
+        display: none;
+    }
+
+    .admin .modal .form-row textarea {
+        min-height: 96px;
+        resize: vertical;
+    }
+
+.admin .form-row-top {
+    align-items: flex-start;
+}
+
+    .admin .form-row-top > label {
+        padding-top: 9px;
+    }
+
+/* 图片上传区 */
+.upload-field {
+    display: flex;
+    align-items: flex-start;
+    gap: 14px;
+    flex: 1;
+    min-width: 0;
+}
+
+.upload-preview-wrap {
+    width: 92px;
+    height: 92px;
+    flex-shrink: 0;
+    border: 1px dashed #cfd6df;
+    border-radius: 8px;
+    background: #f4f6f9;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    overflow: hidden;
+}
+
+.upload-preview {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    display: none;
+}
+
+.upload-empty {
+    font-size: 12px;
+    color: #9aa4b2;
+    text-align: center;
+    padding: 0 6px;
+}
+
+.upload-controls {
+    flex: 1;
+    min-width: 0;
+}
+
+    .admin .upload-controls input[type=file] {
+        display: block;
+        width: 100%;
+        margin: 0 0 6px;
+        padding: 6px;
+        border: 1px solid #ccd3db;
+        border-radius: 6px;
+        background: #fff;
+        font-size: 13px;
+    }
+
+    .upload-controls .hint {
+        display: block;
+        color: #98a2b3;
+        font-size: 12px;
+        line-height: 1.6;
+    }
+
+.form-msg {
+    margin: 8px 0 0;
+    font-size: 13px;
+    color: #e74c3c;
+    min-height: 0;
+}
+
+.modal-actions {
+    display: flex;
+    justify-content: flex-end;
+    gap: 10px;
+    margin-top: 18px;
+}
+
+.confirm-text {
+    margin: 0;
+    color: #344054;
+    font-size: 14px;
+    line-height: 1.7;
+}
+
+body.modal-open {
+    overflow: hidden;
+}
+
+/* 操作结果轻提示 */
+.toast {
+    position: fixed;
+    left: 50%;
+    bottom: 32px;
+    z-index: 2000;
+    max-width: 80vw;
+    padding: 11px 20px;
+    background: #1f2d3d;
+    color: #fff;
+    font-size: 14px;
+    border-radius: 8px;
+    box-shadow: 0 8px 24px rgba(0, 0, 0, .2);
+    opacity: 0;
+    pointer-events: none;
+    transform: translate(-50%, 16px);
+    transition: opacity .22s ease, transform .22s ease;
+}
+
+    .toast.show {
+        opacity: 1;
+        transform: translate(-50%, 0);
+    }
+
+@media (max-width: 640px) {
+    .admin .page-head {
+        flex-wrap: wrap;
+        gap: 10px;
+    }
+
+    .upload-field {
+        flex-direction: column;
+    }
+
+    .admin .modal .form-row {
+        align-items: flex-start;
+    }
+}

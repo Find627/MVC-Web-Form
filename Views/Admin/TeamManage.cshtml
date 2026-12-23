@@ -1,0 +1,98 @@
+﻿@* 球队管理：列表 + 弹出式新增/修改窗口，队标通过上传图片设置 *@
+@{
+    Layout = "~/Views/Shared/_AdminLayout.cshtml";
+    ViewBag.Title = "球队管理";
+}
+<div class="page-head">
+    <h1>球队管理</h1>
+    <button type="button" class="btn-primary" data-modal-open="#teamModal" data-mode="add">＋ 添加球队</button>
+</div>
+
+@if (TempData["Error"] != null)
+{
+    <p class="error">@TempData["Error"]</p>
+}
+@if (TempData["Message"] != null)
+{
+    <p class="ok">@TempData["Message"]</p>
+}
+
+<div id="listArea">
+    <table class="table">
+        <thead>
+            <tr><th>队标</th><th>队名</th><th>城市</th><th>操作</th></tr>
+        </thead>
+        <tbody>
+            @foreach (var t in (List<NBA_System.App_Code.Team>)ViewBag.List)
+            {
+                <tr>
+                    <td>
+                        @if (!string.IsNullOrEmpty(t.Logo))
+                        {
+                            <img class="thumb" src="@Url.Content(t.Logo)" alt="@t.TeamName 队标" />
+                        }
+                        else
+                        {
+                            <span class="thumb thumb-empty">@(string.IsNullOrEmpty(t.TeamName) ? "?" : t.TeamName.Substring(0, 1))</span>
+                        }
+                    </td>
+                    <td>@t.TeamName</td>
+                    <td>@t.City</td>
+                    <td class="ops">
+                        <button type="button" class="link-btn" data-edit data-modal-open="#teamModal"
+                                data-json="@Json.Encode(new { Id = t.Id, TeamName = t.TeamName, City = t.City, Description = t.Description, Logo = t.Logo })">修改</button>
+                        <button type="button" class="link-btn danger" data-delete
+                                data-url="@Url.Action("TeamDelete", "Admin", new { id = t.Id })"
+                                data-kind="球队" data-name="@t.TeamName" data-refresh="#listArea">删除</button>
+                    </td>
+                </tr>
+            }
+        </tbody>
+    </table>
+</div>
+
+@* ---- 新增/修改弹窗 ---- *@
+<div class="modal" id="teamModal" data-add-title="添加球队" data-edit-title="修改球队" aria-hidden="true">
+    <div class="modal-backdrop" data-close-modal></div>
+    <div class="modal-dialog" role="dialog" aria-modal="true" aria-labelledby="teamModalTitle">
+        <div class="modal-head">
+            <h2 id="teamModalTitle" data-modal-title>添加球队</h2>
+            <button type="button" class="modal-close" data-close-modal aria-label="关闭">×</button>
+        </div>
+        <form class="modal-form" action="@Url.Action("TeamSave", "Admin")" method="post"
+              enctype="multipart/form-data" data-ajax-form data-refresh="#listArea" data-image-field="Logo">
+            <input type="hidden" name="Id" value="0" />
+            <div class="form-row">
+                <label>队名</label>
+                <input type="text" name="TeamName" maxlength="50" placeholder="如：洛杉矶湖人" required />
+            </div>
+            <div class="form-row">
+                <label>城市</label>
+                <input type="text" name="City" maxlength="50" placeholder="如：洛杉矶" />
+            </div>
+            <div class="form-row form-row-top">
+                <label>队标</label>
+                <div class="upload-field">
+                    <div class="upload-preview-wrap">
+                        <img class="upload-preview" data-preview alt="" />
+                        <span class="upload-empty" data-preview-empty>暂无队标</span>
+                    </div>
+                    <div class="upload-controls">
+                        <input type="file" name="LogoFile" accept="image/png,image/jpeg,image/gif,image/webp" data-file-input />
+                        <small class="hint">支持 jpg / jpeg / png / gif / webp，不超过 4MB；不选择则保留原队标。</small>
+                    </div>
+                </div>
+            </div>
+            <div class="form-row form-row-top">
+                <label>详细介绍</label>
+                <textarea name="Description" rows="4" placeholder="球队介绍"></textarea>
+            </div>
+            <input type="hidden" name="Logo" />
+            <p class="form-msg error" data-form-msg></p>
+            <div class="modal-actions">
+                <button type="button" class="btn-ghost" data-close-modal>取消</button>
+                <button type="submit" class="btn-primary">保存</button>
+            </div>
+        </form>
+    </div>
+</div>

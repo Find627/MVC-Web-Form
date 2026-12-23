@@ -1,0 +1,6 @@
+﻿<?xml version="1.0" encoding="utf-8"?>
+<parameters>
+  <parameter name="NBAConnectionString-Web.config Connection String" description="NBAConnectionString 由应用程序在 web.config 中用来访问数据库的连接字符串。" defaultValue="Data Source=.;Initial Catalog=NBA;Integrated Security=True;Connect Timeout=30;" tags="SqlConnectionString">
+    <parameterEntry kind="XmlFile" scope="D:\\visual\ studio\ project\\NBASystem\\NBASystem\\obj\\Release\\Package\\PackageTmp\\Web\.config$" match="/configuration/connectionStrings/add[@name='NBAConnectionString']/@connectionString" />
+  </parameter>
+</parameters>

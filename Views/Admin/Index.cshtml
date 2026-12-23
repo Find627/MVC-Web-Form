@@ -1,0 +1,28 @@
+﻿@* 强类型视图：模型为 AdminVm *@
+@model NBASystem.Models.AdminVm
+@{
+    Layout = "~/Views/Shared/_AdminLayout.cshtml";
+    ViewBag.Title = "管理控制台";
+}
+
+<div class="page-head">
+    <h1>管理控制台</h1>
+    @* 显示当前管理员名 *@
+    <span>管理员：@Model.AdminName</span>
+</div>
+
+@* 统计卡片：数据由 AdminController 查库后通过 ViewBag/模型传入 *@
+<div class="stats">
+    <div class="stat"><span>注册用户数</span><strong>@Model.UserCount</strong></div>
+    <div class="stat"><span>管理员账户</span><strong>1</strong></div>
+    <div class="stat"><span>系统状态</span><strong>正常</strong></div>
+</div>
+
+@* 占位区：后续接用户列表等功能 *@
+<h2>最近操作</h2>
+<table class="table">
+    <thead><tr><th>时间</th><th>操作</th><th>结果</th></tr></thead>
+    <tbody>
+        <tr><td colspan="3" class="empty">暂无数据（占位）</td></tr>
+    </tbody>
+</table>
