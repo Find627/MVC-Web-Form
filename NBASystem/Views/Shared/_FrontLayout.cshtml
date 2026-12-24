@@ -1,4 +1,4 @@
-﻿@* 前台布局：用户中心外壳 *@
+﻿@* 前台布局：蓝色横排导航条 *@
 <!DOCTYPE html>
 <html>
 <head>
@@ -10,14 +10,30 @@
 </head>
 <body class="front">
     @* 顶部导航栏 *@
+    <div class="topbar-line"></div>
     <header class="topbar">
-        <span class="logo">NBASystem 用户中心</span>
-        <nav>
+        <nav class="nav">
             @* Html.ActionLink：MVC 链接助手，生成指向 Home/Index 的链接 *@
-            @Html.ActionLink("首页", "Index", "Home")
+            @Html.ActionLink("首页", "Index", "Home", null, new { @class = "nav-item" })
+            <div class="nav-dropdown">
+                <a class="nav-item" href="@Url.Action("List","Team")">球队<span class="caret">▼</span></a>
+                <div class="dropdown-menu">
+                    <a href="@Url.Action("List","Team")">球队列表</a>
+                    <a href="@Url.Action("List","Player")">球员列表</a>
+                </div>
+            </div>
             @* 退出登录：指向 Home/Logout，清 Session 后回登录页 *@
-            @Html.ActionLink("退出登录", "Logout", "Home")
         </nav>
+        <div class="user-box">
+            @* 最小x 最小y 宽度 高度 *@
+            <svg class="user-icon" viewBox="0 0 24 24" aria-hidden="true">
+                <circle cx="12" ,cy="8" ,r="4" fill="none" srtoke="currentColor" stroke-width="2"></circle>
+                <path d="M4 21c0-4 3.6-7 8-7s8 3 8 7" fill="none" stroke="currentColor" stroke-width="2"</path>
+
+            </svg>
+            <span class="user-name">@Session["userName"]</span>
+            <a class="user-logout" href="@Url.Action("Logout", "Home")">退出</a>
+        </div>
     </header>
     @* RenderBody：子视图内容注入点（布局核心） *@
     <main class="wrap">@RenderBody()</main>

@@ -6,25 +6,137 @@ body.front {
     color: #222;
 }
 
-.front .topbar {
-    display: flex;
-    justify-content: space-between;
-    align-items: center;
-    padding: 14px 28px;
-    background: #3498db;
-    color: #fff;
+/* 对应 <div class="topbar-line"></div>：导航条最上方那条 3px 亮蓝细线 */
+.front .topbar-line {
+    height: 3px;
+    background: #5dade2;
 }
 
-    .front .topbar .logo {
-        font-weight: 500;
-        font-size: 16px;
+/* 对应 <header class="topbar">：整条蓝色导航条 */
+.front .topbar {
+    display: flex; /* 弹性布局：左边菜单、右边用户块左右分开排列 */
+    justify-content: space-between; /* 两端对齐，中间留白 */
+    align-items: center; /* 垂直居中 */
+    height: 46px; /* 固定高度（所以旧规则里的 padding:14px 必须删掉，否则会被撑高） */
+    padding: 0 20px; /* 左右各留 20px 内边距 */
+    background: linear-gradient(180deg, #2e8bc4 0%, #2b7fb8 100%); /* 从上到下的蓝色渐变 */
+    color: #fff; /* 默认文字白色 */
+    box-shadow: 0 1px 4px rgba(0, 0, 0, .12); /* 底部轻微阴影，与内容区分层 */
+}
+
+    /* 对应 <nav class="nav">：左侧菜单容器，把几个菜单项横排 */
+    .front .topbar .nav {
+        display: flex; /* 菜单项横向排列 */
+        align-items: center;
+        height: 100%; /* 与导航条同高，方便下拉菜单定位 */
+        gap: 20px; /* 菜单项之间固定间距 20px */
     }
 
-    .front .topbar nav a {
-        color: #ecf0f1;
-        text-decoration: none;
-        margin-left: 18px;
+    /* 对应每个 .nav-item 链接：首页、球员、用户中心，以及"球队▼"这一项 */
+    .front .topbar .nav-item {
+        color: #fff; /* 白字 */
+        font-size: 14px;
+        text-decoration: none; /* 去掉 <a> 默认下划线 */
+        white-space: nowrap; /* 文字不换行 */
+        opacity: .95; /* 略微柔和，悬停时恢复全亮 */
+        transition: opacity .15s ease;
     }
+
+        /* 鼠标移到菜单项上：变亮 + 出现下划线，给交互反馈 */
+        .front .topbar .nav-item:hover {
+            opacity: 1;
+            text-decoration: underline;
+        }
+
+    /* 对应 <span class="caret">▼</span>：球队后面的小三角 */
+    .front .topbar .caret {
+        margin-left: 4px;
+        font-size: 10px;
+        vertical-align: middle;
+    }
+
+    /* 对应 <div class="nav-dropdown">：包住"球队▼"和下拉菜单的外壳 */
+    .front .topbar .nav-dropdown {
+        position: relative; /* 关键：让里面绝对定位的下拉菜单以它为参照物 */
+        display: flex;
+        align-items: center;
+        height: 100%;
+    }
+
+        /* 对应 <div class="dropdown-menu">：默认隐藏的白色下拉面板 */
+        .front .topbar .nav-dropdown .dropdown-menu {
+            display: none; /* 平时不显示 */
+            position: absolute; /* 脱离文档流，浮在导航条下方，不挤占其他菜单位置 */
+            top: 100%; /* 正好贴在 nav-dropdown 的下边缘 */
+            left: 0; /* 左边缘与"球队"对齐 */
+            min-width: 120px;
+            background: #fff;
+            border: 1px solid #dce6f0;
+            box-shadow: 0 6px 16px rgba(0, 0, 0, .12);
+            z-index: 1000; /* 盖在页面内容之上 */
+        }
+
+        /* 鼠标移到"球队▼"上时，把下拉面板显示出来（纯 CSS，无需 JS） */
+        .front .topbar .nav-dropdown:hover .dropdown-menu {
+            display: block;
+        }
+
+    /* 对应下拉面板里的 <a>：球队列表 / 球员列表 */
+    .front .topbar .dropdown-menu a {
+        display: block; /* 占满整行，点击区域更大 */
+        padding: 9px 14px;
+        color: #2c3e50; /* 深灰字，配白底 */
+        font-size: 13px;
+        text-decoration: none;
+    }
+
+        /* 悬停某一项时高亮 */
+        .front .topbar .dropdown-menu a:hover {
+            background: #eef6fc;
+            color: #2b7fb8;
+        }
+
+    /* 对应 <div class="user-box">：右侧半透明白底的用户信息块 */
+    .front .topbar .user-box {
+        display: flex;
+        align-items: center;
+        gap: 8px; /* 图标、用户名、退出之间 8px 间距 */
+        height: 32px;
+        padding: 0 14px;
+        background: rgba(255, 255, 255, .18); /* 18% 透明度白底，透出蓝色 */
+        border-radius: 2px;
+        color: #fff;
+        font-size: 14px;
+    }
+
+    /* 对应 <svg class="user-icon">：用户轮廓图标 */
+    .front .topbar .user-icon {
+        width: 16px;
+        height: 16px;
+    }
+
+    /* 对应 <span class="user-name">@Session["userName"]</span>：当前登录用户名 */
+    .front .topbar .user-name {
+        max-width: 120px; /* 名字太长时省略 */
+        overflow: hidden;
+        text-overflow: ellipsis; /* 超出显示 ... */
+        white-space: nowrap;
+    }
+
+    /* 对应 <a class="user-logout">退出</a> */
+    .front .topbar .user-logout {
+        margin-left: 4px;
+        padding-left: 10px;
+        border-left: 1px solid rgba(255, 255, 255, .35); /* 与用户名之间的竖分隔线 */
+        color: #fff;
+        text-decoration: none;
+        font-size: 13px;
+    }
+
+        .front .topbar .user-logout:hover {
+            text-decoration: underline;
+        }
+
 
 .front .wrap {
     max-width: 860px;
