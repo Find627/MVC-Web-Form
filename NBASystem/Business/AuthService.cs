@@ -89,23 +89,23 @@ public static class AuthService
         }
     }
 
-    //public static User GetUserByUserName(string userName)
-    //{
-    //    // 创建 SqlParameter 对象。
-    //    // 明确指定 SqlDbType.NVarChar 和长度 50，这有助于数据库优化查询计划，并防止截断。
-    //    const string sql ="SELECT Id,UserName,NickName,Password,Email,Avatar FROM Users WHERE UserName=@UserName";
-    //    var p = new SqlParameter("@UserName", SqlDbType.NVarChar, 50) { Value = userName };
-    //    // 调用之前封装的 DbHelper.ExecuteTable 方法执行查询，获取结果集
-    //    var list = DbHelper.Query<User>(sql, r => new User
-    //    {
-    //        Id = r.GetInt32(0),
-    //        UserName = r.IsDBNull(1) ? "" : r.GetString(1),
-    //        NickName = r.IsDBNull(2) ? "" : r.GetString(2),
-    //        Email = r.IsDBNull(3) ? "" : r.GetString(3),
-    //        Avatar = r.IsDBNull(4) ? "" : r.GetString(4)
-    //    }, p);
-    //    return list.Count > 0 ? list[0] : null;
-    //}
+    public static User GetUserByUserName(string userName)
+    {
+        // 创建 SqlParameter 对象。
+        // 明确指定 SqlDbType.NVarChar 和长度 50，这有助于数据库优化查询计划，并防止截断。
+        const string sql ="SELECT Id,UserName,NickName,Password,Email,Avatar FROM Users WHERE UserName=@UserName";
+        var p = new SqlParameter("@UserName", SqlDbType.NVarChar, 50) { Value = userName };
+        // 调用之前封装的 DbHelper.ExecuteTable 方法执行查询，获取结果集
+        var list = DbHelper.Query<User>(sql, r => new User
+        {
+            Id = r.GetInt32(0),
+            UserName = r.IsDBNull(1) ? "" : r.GetString(1),
+            NickName = r.IsDBNull(2) ? "" : r.GetString(2),
+            Email = r.IsDBNull(3) ? "" : r.GetString(3),
+            Avatar = r.IsDBNull(4) ? "" : r.GetString(4)
+        }, p);
+        return list.Count > 0 ? list[0] : null;
+    }
 
     public static async Task<User> GetUserByUserNameAsync(string userName)
     {
@@ -133,11 +133,11 @@ public static class AuthService
         return new AuthResult { Success = false, Message = message };
     }
 
-    //public static int CountUsers()
-    //{
-    //    // 使用 Convert.ToInt32 将返回的 object 类型结果转换为 int。
-    //    return Convert.ToInt32(DbHelper.ExecuteScalar("SELECT COUNT(*) FROM Users"));
-    //}
+    public static int CountUsers()
+    {
+        // 使用 Convert.ToInt32 将返回的 object 类型结果转换为 int。
+        return Convert.ToInt32(DbHelper.ExecuteScalar("SELECT COUNT(*) FROM Users"));
+    }
 
     public static async Task<int> CountUsersAsync()
     {

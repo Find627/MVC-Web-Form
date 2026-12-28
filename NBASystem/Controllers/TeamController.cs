@@ -21,6 +21,12 @@ namespace NBASystem.Controllers
             public async Task<ActionResult> Details(int id)
             {
 
+                //Team team = TeamService.GetById(id);
+                //if (team == null) return HttpNotFound();
+                //// 该队的球员阵容一并查出，随详情页展示
+                //ViewBag.Players = PlayerService.GetByTeam(id);
+                //return View(team);
+
             // 两个查询互不依赖，可以并行发出，比逐个 await 更快
             var teamTask = TeamService.GetByIdAsync(id);
             var playersTask = PlayerService.GetByTeamAsync(id);

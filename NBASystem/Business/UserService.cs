@@ -15,11 +15,11 @@ namespace NBASystem.Business
             private const string UserColumns = "Id,UserName,NickName,Password,Email,Avatar";
 
             // 所有普通用户
-            //public static List<User> GetAll()
-            //{
-            //    return DbHelper.Query<User>(
-            //        "SELECT " + UserColumns + " FROM dbo.Users ORDER BY Id", MapUser);
-            //}
+            public static List<User> GetAll()
+            {
+                return DbHelper.Query<User>(
+                    "SELECT " + UserColumns + " FROM dbo.Users ORDER BY Id", MapUser);
+            }
 
         public static async Task<List<User>> GetAllAsync()
         {
@@ -28,13 +28,13 @@ namespace NBASystem.Business
         }
 
         // 按 Id 取单个用户（供用户管理页"修改"带出数据）；不存在返回 null
-        //public static User GetById(int id)
-        //    {
-        //        var list = DbHelper.Query<User>(
-        //            "SELECT " + UserColumns + " FROM dbo.Users WHERE Id=@Id",
-        //            MapUser, new SqlParameter("@Id", id));
-        //        return list.Count > 0 ? list[0] : null;
-        //    }
+        public static User GetById(int id)
+            {
+                var list = DbHelper.Query<User>(
+                    "SELECT " + UserColumns + " FROM dbo.Users WHERE Id=@Id",
+                    MapUser, new SqlParameter("@Id", id));
+                return list.Count > 0 ? list[0] : null;
+            }
 
         public static async Task<User> GetByIdAsync(int id)
         {
@@ -59,16 +59,16 @@ namespace NBASystem.Business
             }
 
             // 用户名是否已存在；excludeId 用于修改时排除自己（>0 才排除）
-            //public static bool Exists(string userName, int excludeId = 0)
-            //{
-            //    const string sql = "SELECT COUNT(*) FROM dbo.Users WHERE UserName=@Name AND Id<>@Exclude";
-            //    var ps = new[]
-            //    {
-            //    new SqlParameter("@Name", userName),
-            //    new SqlParameter("@Exclude", excludeId)
-            //};
-            //    return System.Convert.ToInt32(DbHelper.ExecuteScalar(sql, ps)) > 0;
-            //}
+            public static bool Exists(string userName, int excludeId = 0)
+            {
+                const string sql = "SELECT COUNT(*) FROM dbo.Users WHERE UserName=@Name AND Id<>@Exclude";
+                var ps = new[]
+                {
+                new SqlParameter("@Name", userName),
+                new SqlParameter("@Exclude", excludeId)
+            };
+                return System.Convert.ToInt32(DbHelper.ExecuteScalar(sql, ps)) > 0;
+            }
 
         public static async Task<bool> ExistsAsync(string userName, int excludeId = 0)
         {
@@ -82,12 +82,12 @@ namespace NBASystem.Business
         }
 
         // 新增用户
-        //public static bool Insert(User u)
-        //    {
-        //        const string sql = @"INSERT INTO dbo.Users (UserName,NickName,Password,Email,Avatar)
-        //                         VALUES (@Name,@Nick,@Pwd,@Email,@Avatar)";
-        //        return DbHelper.ExecuteNonQuery(sql, BuildParams(u)) > 0;
-        //    }
+        public static bool Insert(User u)
+            {
+                const string sql = @"INSERT INTO dbo.Users (UserName,NickName,Password,Email,Avatar)
+                                 VALUES (@Name,@Nick,@Pwd,@Email,@Avatar)";
+                return DbHelper.ExecuteNonQuery(sql, BuildParams(u)) > 0;
+            }
 
         public static async Task<bool> InsertAsync(User u)
         {
@@ -97,13 +97,13 @@ namespace NBASystem.Business
         }
 
         // 修改用户
-        //public static bool Update(User u)
-        //    {
-        //        const string sql = @"UPDATE dbo.Users SET UserName=@Name,NickName=@Nick,Password=@Pwd,
-        //                         Email=@Email,Avatar=@Avatar WHERE Id=@Id";
-        //        var ps = new List<SqlParameter>(BuildParams(u)) { new SqlParameter("@Id", u.Id) };
-        //        return DbHelper.ExecuteNonQuery(sql, ps.ToArray()) > 0;
-        //    }
+        public static bool Update(User u)
+            {
+                const string sql = @"UPDATE dbo.Users SET UserName=@Name,NickName=@Nick,Password=@Pwd,
+                                 Email=@Email,Avatar=@Avatar WHERE Id=@Id";
+                var ps = new List<SqlParameter>(BuildParams(u)) { new SqlParameter("@Id", u.Id) };
+                return DbHelper.ExecuteNonQuery(sql, ps.ToArray()) > 0;
+            }
 
         public static async Task<bool> UpdateAsync(User u)
         {
@@ -114,11 +114,11 @@ namespace NBASystem.Business
         }
 
         // 删除用户
-        //public static bool Delete(int id)
-        //    {
-        //        return DbHelper.ExecuteNonQuery("DELETE FROM dbo.Users WHERE Id=@Id",
-        //            new[] { new SqlParameter("@Id", id) }) > 0;
-        //    }
+        public static bool Delete(int id)
+            {
+                return DbHelper.ExecuteNonQuery("DELETE FROM dbo.Users WHERE Id=@Id",
+                    new[] { new SqlParameter("@Id", id) }) > 0;
+            }
 
         public static async Task<bool> DeleteAsync(int id)
         {
@@ -138,5 +138,9 @@ namespace NBASystem.Business
                 new SqlParameter("@Avatar", u.Avatar ?? "")
             };
          }
+        private static async Task<bool> RunWriteAsync(string sql, params SqlParameter[] ps)
+        {
+            return await DbHelper.ExecuteNonQueryAsync(sql, ps) > 0;
+        }
     }
     }
