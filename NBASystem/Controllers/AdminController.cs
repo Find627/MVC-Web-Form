@@ -36,7 +36,7 @@ namespace NBASystem.Controllers
 
         // 新增/修改球队；LogoFile 为页面上传的队标文件（不再手填路径）
         [HttpPost]
-        public ActionResult TeamSave(Team model, HttpPostedFileBase LogoFile)
+        public async Task<ActionResult> TeamSave(Team model, HttpPostedFileBase LogoFile)
         {
             if (string.IsNullOrWhiteSpace(model.TeamName))
             {
@@ -53,11 +53,11 @@ namespace NBASystem.Controllers
                 string oldLogo = null;
                 if (model.Id > 0)
                 {
-                    var oldTeam = TeamService.GetById(model.Id);
+                    var oldTeam = await TeamService.GetByIdAsync(model.Id);
                     oldLogo = oldTeam == null ? null : oldTeam.Logo;
                 }
                 model.Logo = newLogo;
-                bool saved = model.Id > 0 ? TeamService.Update(model) : TeamService.Insert(model) > 0;
+                bool saved = model.Id > 0 ? await TeamService.UpdateAsync(model) : await TeamService.InsertAsync(model) > 0;
                 if (saved)
                 {
                     UploadHelper.DeleteUploadedFile(oldLogo);
@@ -66,8 +66,8 @@ namespace NBASystem.Controllers
             else
             {
                 // 没有选择新图片：沿用表单隐藏字段里原有的 Logo 路径
-                if (model.Id > 0) TeamService.Update(model);
-                else TeamService.Insert(model);
+                if (model.Id > 0) await TeamService.UpdateAsync(model);
+                else await TeamService.InsertAsync(model);
             }
 
             return SaveSuccess("球队信息已保存", "TeamManage");
@@ -75,9 +75,9 @@ namespace NBASystem.Controllers
 
         // 删除球队（POST，页面上先弹确认框再提交）
         [HttpPost]
-        public ActionResult TeamDelete(int id)
+        public async Task<ActionResult> TeamDelete(int id)
         {
-            bool ok = TeamService.Delete(id);
+            bool ok = await TeamService.DeleteAsync(id);
             return DeleteResult(ok, "球队管理", "TeamManage");
         }
 
@@ -141,22 +141,22 @@ namespace NBASystem.Controllers
         }
 
         // ---------------- 用户管理 ----------------
-        public ActionResult UserManage()
+        public async Task<ActionResult> UserManage()
         {
-            ViewBag.List = UserService.GetAll();
+            ViewBag.List = await UserService.GetAllAsync();
             return View();
         }
 
         // 用户新增/修改；AvatarFile 为页面上传的头像文件
         [HttpPost]
-        public ActionResult UserSave(User model, HttpPostedFileBase AvatarFile)
+        public async Task<ActionResult> UserSave(User model, HttpPostedFileBase AvatarFile)
         {
             // 用户名必填 + 查重（修改时排除自己）
             if (string.IsNullOrWhiteSpace(model.UserName))
             {
                 return SaveError("用户名不能为空", "UserManage");
             }
-            if (UserService.Exists(model.UserName, model.Id))
+            if (await UserService.ExistsAsync(model.UserName, model.Id))
             {
                 return SaveError("该用户名已被注册，请更改", "UserManage");
             }
@@ -170,11 +170,11 @@ namespace NBASystem.Controllers
                 string oldAvatar = null;
                 if (model.Id > 0)
                 {
-                    var oldUser = UserService.GetById(model.Id);
+                    var oldUser = await UserService.GetByIdAsync(model.Id);
                     oldAvatar = oldUser == null ? null : oldUser.Avatar;
                 }
                 model.Avatar = newAvatar;
-                bool saved = model.Id > 0 ? UserService.Update(model) : UserService.Insert(model);
+                bool saved = model.Id > 0 ? await UserService.UpdateAsync(model) : await UserService.InsertAsync(model);
                 if (saved)
                 {
                     UploadHelper.DeleteUploadedFile(oldAvatar);
@@ -182,8 +182,8 @@ namespace NBASystem.Controllers
             }
             else
             {
-                if (model.Id > 0) UserService.Update(model);
-                else UserService.Insert(model);
+                if (model.Id > 0) await UserService.UpdateAsync(model);
+                else await UserService.InsertAsync(model);
             }
 
             return SaveSuccess("用户信息已保存", "UserManage");
@@ -191,9 +191,9 @@ namespace NBASystem.Controllers
 
         // 删除用户（POST）
         [HttpPost]
-        public ActionResult UserDelete(int id)
+        public async Task<ActionResult> UserDelete(int id)
         {
-            bool ok = UserService.Delete(id);
+            bool ok = await UserService.DeleteAsync(id);
             return DeleteResult(ok, "用户管理", "UserManage");
         }
 

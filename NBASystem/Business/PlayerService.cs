@@ -106,15 +106,15 @@ namespace NBASystem.Business
         }
 
         // 新增球员
-        public static int Insert(Player p)
-            {
-                const string sql = @"INSERT INTO dbo.Players
-                                 (Name,JerseyNumber,Height,Weight,Age,Avatar,TeamId)
-                                 VALUES (@Name,@JerseyNumber,@Height,@Weight,@Age,@Avatar,@TeamId);
-                                 SELECT SCOPE_IDENTITY();";
-                var ps = BuildParams(p);
-                return System.Convert.ToInt32(DbHelper.ExecuteScalar(sql, ps));
-            }
+        //public static int Insert(Player p)
+        //    {
+        //        const string sql = @"INSERT INTO dbo.Players
+        //                         (Name,JerseyNumber,Height,Weight,Age,Avatar,TeamId)
+        //                         VALUES (@Name,@JerseyNumber,@Height,@Weight,@Age,@Avatar,@TeamId);
+        //                         SELECT SCOPE_IDENTITY();";
+        //        var ps = BuildParams(p);
+        //        return System.Convert.ToInt32(DbHelper.ExecuteScalar(sql, ps));
+        //    }
 
         public static async Task<int> InsertAsync(Player p)
         {
@@ -128,14 +128,14 @@ namespace NBASystem.Business
 
 
         // 修改球员
-        public static bool Update(Player p)
-            {
-                const string sql = @"UPDATE dbo.Players SET Name=@Name,JerseyNumber=@JerseyNumber,
-                                 Height=@Height,Weight=@Weight,Age=@Age,Avatar=@Avatar,TeamId=@TeamId
-                                 WHERE Id=@Id";
-                var ps = new List<SqlParameter>(BuildParams(p)) { new SqlParameter("@Id", p.Id) };
-                return DbHelper.ExecuteNonQuery(sql, ps.ToArray()) > 0;
-            }
+        //public static bool Update(Player p)
+        //    {
+        //        const string sql = @"UPDATE dbo.Players SET Name=@Name,JerseyNumber=@JerseyNumber,
+        //                         Height=@Height,Weight=@Weight,Age=@Age,Avatar=@Avatar,TeamId=@TeamId
+        //                         WHERE Id=@Id";
+        //        var ps = new List<SqlParameter>(BuildParams(p)) { new SqlParameter("@Id", p.Id) };
+        //        return DbHelper.ExecuteNonQuery(sql, ps.ToArray()) > 0;
+        //    }
 
         public static async Task<bool> UpdateAsync(Player p)
         {
@@ -147,11 +147,11 @@ namespace NBASystem.Business
         }
 
         // 删除球员
-        public static bool Delete(int id)
-        {
-                return DbHelper.ExecuteNonQuery("DELETE FROM dbo.Players WHERE Id=@Id",
-                    new[] { new SqlParameter("@Id", id) }) > 0;
-            }
+        //public static bool Delete(int id)
+        //{
+        //        return DbHelper.ExecuteNonQuery("DELETE FROM dbo.Players WHERE Id=@Id",
+        //            new[] { new SqlParameter("@Id", id) }) > 0;
+        //    }
 
         public static async Task<bool> DeleteAsync(int id)
         {

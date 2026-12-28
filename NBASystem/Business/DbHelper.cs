@@ -113,11 +113,11 @@ public static class DbHelper
     }
 
     // 统计注册用户总数，供后台仪表盘展示
-    public static int CountUsers()
-    {
-        // 使用 Convert.ToInt32 将返回的 object 类型结果转换为 int。
-        return Convert.ToInt32(DbHelper.ExecuteScalar("SELECT COUNT(*) FROM Users"));
-    }
+    //public static int CountUsers()
+    //{
+    //    // 使用 Convert.ToInt32 将返回的 object 类型结果转换为 int。
+    //    return Convert.ToInt32(DbHelper.ExecuteScalar("SELECT COUNT(*) FROM Users"));
+    //}
 
     // 私有辅助方法：把参数数组添加到命令对象
     // 抽出来供上面两个方法共同调用，消除重复代码
