@@ -17,6 +17,7 @@ namespace NBASystem.Business
         {
             const string sql = "SELECT Id, Logo, TeamName, City, Description FROM dbo.Teams ORDER BY Id";
             // 映射委托：字符串列统一做 IsDBNull 防护，列为 NULL 时回退空串，避免 GetString 抛 SqlNullValueException
+            //dsadasdasdasda
             return DbHelper.Query<Team>(sql, r => new Team
             {
                 Id = r.GetInt32(0),
