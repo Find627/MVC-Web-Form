@@ -1,5 +1,6 @@
 ﻿
 using NBA_System.App_Code;
+using NBASystem.Business;
 using System;               // 引入 Convert、String 等基础类型
 using System.Data;          // 引入 SqlDbType 枚举，用于声明参数类型
 using System.Data.SqlClient;
@@ -89,23 +90,23 @@ public static class AuthService
         }
     }
 
-    public static User GetUserByUserName(string userName)
-    {
-        // 创建 SqlParameter 对象。
-        // 明确指定 SqlDbType.NVarChar 和长度 50，这有助于数据库优化查询计划，并防止截断。
-        const string sql ="SELECT Id,UserName,NickName,Password,Email,Avatar FROM Users WHERE UserName=@UserName";
-        var p = new SqlParameter("@UserName", SqlDbType.NVarChar, 50) { Value = userName };
-        // 调用之前封装的 DbHelper.ExecuteTable 方法执行查询，获取结果集
-        var list = DbHelper.Query<User>(sql, r => new User
-        {
-            Id = r.GetInt32(0),
-            UserName = r.IsDBNull(1) ? "" : r.GetString(1),
-            NickName = r.IsDBNull(2) ? "" : r.GetString(2),
-            Email = r.IsDBNull(3) ? "" : r.GetString(3),
-            Avatar = r.IsDBNull(4) ? "" : r.GetString(4)
-        }, p);
-        return list.Count > 0 ? list[0] : null;
-    }
+    //public static User GetUserByUserName(string userName)
+    //{
+    //    // 创建 SqlParameter 对象。
+    //    // 明确指定 SqlDbType.NVarChar 和长度 50，这有助于数据库优化查询计划，并防止截断。
+    //    const string sql = "SELECT Id,UserName,NickName,Password,Email,Avatar FROM Users WHERE UserName=@UserName";
+    //    var p = new SqlParameter("@UserName", SqlDbType.NVarChar, 50) { Value = userName };
+    //    // 调用之前封装的 DbHelper.ExecuteTable 方法执行查询，获取结果集
+    //    var list = DbHelper.Query<User>(sql, r => new User
+    //    {
+    //        Id = r.GetInt32(0),
+    //        UserName = r.IsDBNull(1) ? "" : r.GetString(1),
+    //        NickName = r.IsDBNull(2) ? "" : r.GetString(2),
+    //        Email = r.IsDBNull(3) ? "" : r.GetString(3),
+    //        Avatar = r.IsDBNull(4) ? "" : r.GetString(4)
+    //    }, p);
+    //    return list.Count > 0 ? list[0] : null;
+    //}
 
     public static async Task<User> GetUserByUserNameAsync(string userName)
     {
@@ -114,14 +115,7 @@ public static class AuthService
         const string sql = "SELECT Id,UserName,NickName,Password,Email,Avatar FROM Users WHERE UserName=@UserName";
         var p = new SqlParameter("@UserName", SqlDbType.NVarChar, 50) { Value = userName };
         // 调用之前封装的 DbHelper.ExecuteTable 方法执行查询，获取结果集
-        var list = await DbHelper.QueryAsync<User>(sql, r => new User
-        {
-            Id = r.GetInt32(0),
-            UserName = r.IsDBNull(1) ? "" : r.GetString(1),
-            NickName = r.IsDBNull(2) ? "" : r.GetString(2),
-            Email = r.IsDBNull(3) ? "" : r.GetString(3),
-            Avatar = r.IsDBNull(4) ? "" : r.GetString(4)
-        }, p);
+        var list = await DbHelper.QueryAsync<User>(sql, UserService.MapUser, p);
         return list.Count > 0 ? list[0] : null;
     }
 

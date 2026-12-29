@@ -45,7 +45,7 @@ namespace NBASystem.Business
         }
 
         // 私有映射：结果集行 → User 实体；字符串列统一 IsDBNull 防护，NULL 回退空串
-        private static User MapUser(SqlDataReader r)
+        public static User MapUser(SqlDataReader r)
             {
                 return new User
                 {
