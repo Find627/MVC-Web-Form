@@ -105,6 +105,7 @@
     <Compile Include="Business\TeamService.cs" />
     <Compile Include="Business\UploadHelper.cs" />
     <Compile Include="Business\UserService.cs" />
+    <Compile Include="Class1.cs" />
     <Compile Include="Controllers\AdminController.cs" />
     <Compile Include="Controllers\AdminOnlyAttribute.cs" />
     <Compile Include="Controllers\BaseController.cs" />
